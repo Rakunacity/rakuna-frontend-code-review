@@ -20,6 +20,11 @@ check_prompt() {
   local mode=$1 detail=$2 expected="/$name review $1"
   if [ "$detail" = trace ]; then expected="$expected trace"; else ! grep -q trace "$HOME/prompt" || exit 1; fi
   test "$(head -1 "$HOME/prompt")" = "$expected"
+  local version
+  version=$(awk -F'"' '/^  version: "/ {print $2}' "$HOME/.copilot/skills/$name/SKILL.md")
+  test -n "$version"
+  grep -Fxq "Expected skill version: $version" "$HOME/prompt"
+  if grep -Eq '<(ABSOLUTE_REPOSITORY_PATH|MAIN_SHA|HEAD_SHA)>' "$HOME/prompt"; then exit 1; fi
   grep -Fxq "Repository: $(cd "$repo" && pwd -P)" "$HOME/prompt"
   grep -Fxq "Expected main: $(git -C "$repo" rev-parse main)" "$HOME/prompt"
   grep -Fxq "Expected HEAD: $(git -C "$repo" rev-parse HEAD)" "$HOME/prompt"

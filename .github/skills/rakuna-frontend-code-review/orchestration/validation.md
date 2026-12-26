@@ -24,6 +24,28 @@ A reviewer vote alone never establishes correctness.
 3. For every proposed BLOCKING result recheck the cited path and contract yourself. Look for the closest disproof (guard, alternate caller, scope boundary, alias, applicable exception or different effective version). Record the observation that decides severity. If a source conflict alone determines harm, retain a question and withhold that verdict. An independent demonstrated risk can stand. Keep accepted compatible migrations in a separate information list even when no action is needed.
 4. If the original mechanism was false, reject that claim with counterevidence. Give a corrected, independently established cause its own attribution and link back to the rejected ID. Never count it as a confirming vote. Resolve every contradiction between a clean claim and an adverse one, or mark the affected check UNVERIFIED. Never target a specific rejection rate.
 
+### Catch omissions across UI checks
+
+For each selected topic compare the inventory with the actual observations.
+Do this once before closing modules, including in solo without trace.
+
+- For each consumer and action, match reachable and required transitions to
+  the UI result, story setup and post-action assertion where applicable. Look
+  for unmatched items in **both directions**. A demonstrated state with no
+  possible production input needs a purpose check. A tested path without a
+  reproducible story may still leave a documentation gap. Do not transfer
+  coverage between siblings unless the same execution path proves both.
+- For each disputed library decision, match the effective version and applicable
+  guidance to the observed behavior. Require a reason to dismiss competing
+  evidence. Carry an unresolved binding contradiction into the source questions.
+  A reviewer cannot close it by recommending one side.
+- Compare these results with the actual report text. Restore missing owners,
+  transitions, payload differences or competing sources under their finding.
+  A broad list attached to a screen cannot account for unnamed child states.
+  Recover missing checks using the existing limits below. Mark unexamined scope
+  PARTIAL or UNVERIFIED. A demonstrated gap in the product can be a completed
+  review check. Missing review evidence cannot.
+
 ### Reconcile coverage before deciding the verdict
 
 Use the checklist before accepting findings, editing or reporting. First assign

@@ -10,8 +10,10 @@ file and Git tools remain available. Do not fall back to delegation on a large d
 1. Use normal discovery, selection, source checks and exclusions. Use the ownership
    table as a checklist of applicable passes. Do not simulate separate people.
 2. Keep one in-memory inventory of revisions, paths, sources, and evidence references.
-   Work through the selected roles in table order. Load each selected guide and its
-   triggered subguides when needed. Reuse exact observations across modules on the
+   Use table order except for affected UI: defer the Testing pass until after
+   selected Frontend and Design system passes. Then reuse their consumer and
+   transition inventory. Skip disabled roles as usual. Load selected guides
+   and triggered subguides only as needed. Reuse exact observations across modules on the
    same snapshot. Re-read narrowly if evidence is missing, stale or lost to compaction.
    Record distinct rule and candidate outcomes against the shared evidence. Avoid
    generating separate role reports or copying the full diff into each pass.
@@ -76,6 +78,18 @@ Run the full applicable set initially. Bound parallelism by host capacity and av
 
 Before reading reviewer conclusions, inventory affected items from the specified revisions. Use changed exports, removals, changed behavior and supported entry points to find affected unchanged consumers within allowed scope. For replacements include both paths. For each applicable topic, pass its neutral list of paths/symbols to its assigned reviewer. Reviewers extend it when they discover other affected items. Do not pass diagnoses.
 For selected built-ins, Testing owns story reachability, docs and assertions, Frontend owns runtime states, Dead code owns retention paths, and Design system owns version-specific recommendations. Cross-check their results after the selected passes finish. Include testing when a changed component has unchanged stories or tests, and dead-code when an old caller disappears even without deletions. Respect scope filters, replacements and exclusions.
+
+### Affected UI inventory
+
+For selected UI checks, identify consumers by file and symbol, including children
+behind wrappers, multiple components in one file and affected unchanged callers.
+Record distinct actions, render branches, response variants and relevant package
+versions. Include the previous entry when a flow is replaced. Use stable references
+to existing observations. Pass neutral scope to parallel reviewers so they can
+work independently. Reconcile the union of their discoveries in section 6.
+In solo, extend this one inventory as each pass proceeds. When testing is selected
+alone, infer reachable outcomes from the relevant implementation within scope.
+Do not turn this step into a separate reviewer, a full-tree scan or a second report.
 
 Start an in-memory checklist keyed by round and assignment. Account for all
 catalog IDs using metadata only, plus mandatory checks and requested or matching

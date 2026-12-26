@@ -1,5 +1,13 @@
 # Test coverage
 
-Identify missing tests by a concrete failure they would catch. Prefer behavior assertions.
+Start with changed observable outcomes and their consumers. For each, identify
+the smallest input or action that distinguishes the base from the candidate,
+then look for an assertion that would fail if that behavior regressed.
+Include unchanged tests and adverse outcomes. Verify production code actually
+runs through the asserted boundary, with the relevant response or exception.
+A test of the mock itself cannot close the gap.
 
-Trace a concrete trigger and a nearby valid case. Return evidence under section 6, or record the scope checked and any gaps.
+Separate checked behavior, plausible gaps and unavailable evidence. Cite a
+concrete failing path, a nearby valid case and the missing assertion. Distinguish
+product bugs from verification gaps. Use section 6. Static inspection can
+establish what is asserted but cannot certify a passing run or rendered result.
