@@ -35,10 +35,15 @@ in the user's language, including clean and incomplete runs. No follow-up needed
 - Agents — distinct subagents launched, completed, failed and pending. Exclude
   the orchestrator. Identify roles and retries separately. Use 0 for a confirmed
   solo run and unknown for unavailable counts.
-- For local and PR reviews, state the schedule (default parallel, explicit
-  parallel, explicit sequential or explicit solo), observed execution and any reason for
-  fallback. Keep the actual counts and disagreements.
-- Execution — parallel, sequential, mixed, solo or unknown. Require observed
+- State the requested schedule and whether it was default or explicit. Include
+  observed execution, deviations and any fallback with its authorization.
+- For subagent, the parent reports observed total launches, peak concurrency,
+  completion and the worker's reported nested launches separately. A successful
+  run has one worker, zero nested launches and one reviewing context. The
+  coordinator is excluded. Indicate whether history transfer was observed,
+  excluded by verified host behavior or unknown. Never infer isolation from a
+  counter. Flag a mismatch or missing report, following orchestration/subagent.md.
+- Execution — subagent, parallel, sequential, mixed, solo or unknown. Require observed
   overlap for parallel, verified ordering for sequential and both for mixed.
   A background batch alone proves dispatch only. With zero subagents always
   give the reason (host restriction, tool unavailable, user choice, reviewer

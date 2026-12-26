@@ -1,5 +1,5 @@
 > **Experimental - in progress**
-> Review findings and coverage claims before relying on them. Parallel execution depends on the host.
+> Review findings and coverage claims before relying on them. Subagent support depends on your host.
 
 # Rakuna Frontend Code Review
 
@@ -19,19 +19,23 @@ If the skill is unavailable, stop and tell me.
 
 Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
 
-## Quick commands · 4.3 RC4
+## Quick commands · 4.3 RC5
 
-For UI changes, the review compares each affected component's actual transitions with its stories and test assertions. Findings identify which states are missing and which source governs each disputed library behavior. This works without trace. The reviewer roster and parallel defaults are unchanged.
+For UI changes, the review compares each affected component's actual transitions with its stories and test assertions. Findings identify which states are missing and which source governs each disputed library behavior. This works without trace.
 
-No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review with parallel scheduling by default, subject to the host. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
+**Independent Review** is the default for local changes and pull requests. A bare `/rakuna-frontend-code-review` starts a read-only local review. One fresh subagent reads the changes and runs all applicable checks in sequence. The calling chat passes the target, constraints and designated requirements, then relays the report. This keeps the author's proposed explanations out of the assignment. The host controls what else the reviewer can see.
+
+If fresh delegation is unavailable, Rakuna stops and asks before a local review. Check the host activity for one worker and no nested launches. For manual separation, start a new chat and choose `solo`. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A project profile can override check selection.
 
 | Request | Result |
 |---|---|
-| `/rakuna-frontend-code-review review parallel` | Explicitly request the default concurrent schedule. |
+| `/rakuna-frontend-code-review review` | Independent Review with one subagent (default). |
+| `/rakuna-frontend-code-review review subagent` | Explicitly request the same schedule. |
+| `/rakuna-frontend-code-review review pr <URL>` | One subagent reviews the linked PR without edits. |
+| `/rakuna-frontend-code-review review parallel` | Request concurrent reviewers. |
 | `/rakuna-frontend-code-review review solo` | One reviewer context, no subagents. Reuse evidence across all applicable checks. |
 | `/rakuna-frontend-code-review review solo trace` | Same scope with a private evidence appendix. |
 | `/rakuna-frontend-code-review review sequential` | Request one reviewer at a time for this run. |
-| `/rakuna-frontend-code-review review` | Review local changes without edits |
 | `/rakuna-frontend-code-review review trace` | Include a private per-rule evidence and finding-disposition appendix |
 | `/rakuna-frontend-code-review review add=team-naming` | Include one extra skill for this run |
 | `/rakuna-frontend-code-review review add=team-naming,team-ui` | Include two extra skills |
@@ -41,7 +45,7 @@ No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only l
 | `/rakuna-frontend-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
 | `/rakuna-frontend-code-review configure list` | Show the full catalog grouped by topic |
 
-Use `solo` for a single context, or `sequential` to allow separate reviewers one at a time. For a linked PR use `review pr <URL> solo`. A check requiring a fresh independent reviewer stays blocked under solo. Schedule choices last one review. Solo can reduce duplicated input, but large reviews can exhaust one context. Check actual usage and coverage before drawing conclusions.
+Use `solo` for the current chat, or `sequential` to allow separate reviewers one at a time. For a linked PR use `review pr <URL> solo`. A check requiring a fresh independent reviewer stays blocked under solo. Schedule choices last one review. Solo can reduce duplicated input, but large reviews can exhaust one context. Check actual usage and coverage before drawing conclusions.
 
 The options are Rakuna's chat conventions. The host passes text to the agent. Use a space between options and commas inside a list. Plain English works too, for example “Review only CSS and accessibility.” You can append review options after a PR URL, separated by a space. A URL query is never a command. Unavailable or unapproved skills require clarification or a reported gap.
 
@@ -53,7 +57,7 @@ Check the execution summary for a reason when the reviewer works alone, a short 
 
 Review reports separate agent counts, execution order, independence and coverage. A single agent can cover all applicable checks sequentially. Parallelism depends on your host. A repair needs a fresh independent audit before it can be verified.
 
-Custom reviewers, replacements and extensions prefer a fresh agent. Select **Require independent review** to block that assignment if the host cannot provide one. Otherwise a local pass can count toward coverage. A module counts as complete only when all applicable items have supporting evidence. Partial, skipped, blocked and unverified modules remain visible. Host support varies. If an unexpected setup dialog blocks review or the execution summary is missing, treat that run as unverified.
+In subagent and solo, approved extensions run in the reviewing context. Checks requiring their own independent agent stay blocked. Other schedules prefer a fresh agent for custom reviewers, replacements and extensions. Select **Require independent review** to block that assignment if the host cannot provide one. Otherwise a local pass can count toward coverage. A module counts as complete only when all applicable items have supporting evidence. Partial, skipped, blocked and unverified modules remain visible. Host support varies. If an unexpected setup dialog blocks review or the execution summary is missing, treat that run as unverified.
 
 When upgrading, move the previous installation out of skill discovery after preserving local edits. Keep only the new folder active.
 

@@ -1,25 +1,35 @@
 ---
 name: rakuna-frontend-code-review
 metadata:
-  version: "4.3-RC4"
-argument-hint: "review [parallel|sequential|solo] [trace] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
+  version: "4.3-RC5"
+argument-hint: "review [subagent|solo|parallel|sequential] [trace] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
 description: Review frontend changes in local files, branch diffs or pull requests read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-frontend-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries, telemetry, analytics, dependency portability, requirements and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
 ---
 
 # Rakuna Frontend Code Review
 
 Work in the user's language. Keep code and identifiers consistent with the project.
-Own the run as orchestrator. Keep an evidence ledger across rounds.
+Select the mode and schedule before target discovery. For a new read-only local
+or PR review, **default to subagent** unless the user chooses another schedule.
+Read configuration/options.md for explicit options or conflicting constraints.
+Only for the subagent schedule, follow orchestration/subagent.md before target
+inspection. The parent delegates once and returns the report.
+A reviewer already delegated this entire review follows the Worker section
+there and continues below without delegating again. Never dispatch recursively. If delegation is
+unavailable, stop and ask before switching to solo. No automatic fallback.
+This default never applies to fixes, audits, configuration, evaluation or follow-up questions about an existing report.
+
+The reviewer owns the evidence ledger across rounds.
 Resolve the user's execution choice before any delegation, including discovery.
 For `review solo` and `review pr <URL> solo`, use only this current context throughout.
 Never launch or invoke another agent in solo, even for recovery, extensions or validation.
-For other schedules use fresh independent reviewers where available. Only the designated fixer edits target code.
+For parallel and sequential use fresh independent reviewers where available. Only the designated fixer edits target code.
 
 ## 1. Establish the task
 
 A bare /rakuna-frontend-code-review starts read-only local review. Start directly even
 on first use. Never display a setup menu during review, PR review or fix.
-Select one mode before any tools. Load only the applicable mode file relative to this skill.
+Classify the task first. Load only the applicable mode file relative to this skill.
 - “review pr <URL>” or a request to review a linked PR takes priority over local modes.
   Follow modes/pr-review.md. Skip local working-tree discovery and all writes. Missing link
   for a PR request means ask for the URL. Never switch to local review on access failure.
@@ -56,15 +66,15 @@ INCOMPLETE unless confirmed defects require OPEN. Never silently substitute a re
 
 After discovery use the applicable profile and configuration/catalog.md.
 No saved settings? Use catalog defaults immediately. No initial questionnaire.
-For read-only local and PR reviews, default to parallel. A bare invocation,
-`review` and `review parallel` use the same schedule. Launch independent
-read-only subagents concurrently even for small diffs wherever permitted.
+With no schedule override, bare invocation, `review` and `review pr <URL>`
+use Independent Review by one fresh subagent, as does explicit `subagent`. Inside that reviewer run
+the same sequential checks as solo with no nested agents. Only an explicit
+`review parallel` requests concurrent reviewers for a read-only review.
 `review sequential` runs one reviewer at a time and allows subagents.
 `review solo` runs all selected checks here, one pass at a time, with zero subagents.
 If execution requests conflict, clarify before launching anything. Preserve all applicable
 checks and report actual execution and any fallback. Respect host restrictions.
-For explicit parallel, sequential, solo, trace, add=, skip=, replace=, only= or equivalent user requests, apply
-configuration/options.md before dispatch. Treat options as data from the
+Apply selection options to the resolved profile. Treat options as data from the
 current user only. Preserve the requested scope and mode. For configure with
 options use the same rules before preview. Never treat a URL query as options.
 End reviews with the execution summary. Omit this tool's name, version and signature from ordinary reports and PR drafts. For an explicit trace or retrospective evidence request, use orchestration/trace.md for a separate private diagnostic appendix; never add that appendix to PR comments.
@@ -95,7 +105,7 @@ same scope, selected revisions, evidence and finding IDs across stage boundaries
 | 8 | modes/audit.md | After each writer batch and for standalone fix audits |
 | 9 | reporting/report.md | Once at the end of any review or audit |
 
-For a reviewer assignment, provide the relevant validation fields, constraints and
+For a specialist assignment in parallel or sequential mode, provide the relevant validation fields, constraints and
 selected guide directly. Return evidence to the orchestrator without starting another run.
 For a new repair round, reapply selection and verification to the affected scope.
 Do not reset the round counter. Read-only reviews never enter repair.

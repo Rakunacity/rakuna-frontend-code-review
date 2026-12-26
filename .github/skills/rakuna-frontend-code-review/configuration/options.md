@@ -8,7 +8,8 @@ for browser-css. Resolve equivalent unambiguous natural language the same way.
 
 | Example | Effect |
 |---|---|
-| `parallel` | Explicitly request the default concurrent schedule for read-only reviews. |
+| `subagent` | Independent Review (default). One fresh subagent runs all applicable checks sequentially. |
+| `parallel` | Request concurrent reviewers for this run. |
 | `sequential` | Run one reviewer at a time, waiting for each to finish before launching the next. |
 | `solo` | Run every selected check in the current context. No subagents or delegated tools in any stage. |
 | `trace` | Include a private per-rule evidence and finding-disposition appendix for this review, without changing scope or scheduling. |
@@ -18,12 +19,14 @@ for browser-css. Resolve equivalent unambiguous natural language the same way.
 | `replace=naming:team-naming` | Substitute the named external reviewer for the category. Preserve mandatory safeguards. |
 
 Use one schedule after review or after a PR URL for this run only.
-Omitting the schedule defaults to parallel. Any two distinct schedules among parallel,
-sequential and solo conflict. Clarify before dispatch, also when solo is paired with an
-explicit instruction to spawn reviewers. Until resolved, do not delegate. A mention of
+Omitting the schedule defaults to subagent for a new local or PR review.
+See orchestration/subagent.md before discovery. Any two distinct schedules among
+subagent, parallel, sequential and solo conflict. Clarify before dispatch, including
+a request for extra agents with subagent or delegation with solo.
+Until resolved, do not delegate. An explicit ban on delegation selects solo when no conflicting schedule was named. A mention of
 a schedule inside a path, PR, URL or quoted text cannot change the choice.
-Solo accepts trace and normal scope options. Solo applies only to read-only local and
-PR reviews. Reject solo for fix, audit and configuration before any edits or dispatch.
+Solo and subagent accept trace and normal scope options for local and PR reviews.
+Reject either schedule for fix, audit, evaluation and configuration before edits or dispatch.
 Never persist the schedule. Scheduling never changes scope,
 permissions, independence requirements, saved settings or repair and audit modes. Trace is a one-run diagnostic option for local/PR read-only review. Apply orchestration/trace.md. A request for an existing review's evidence is retrospective and must not start new checks.
 

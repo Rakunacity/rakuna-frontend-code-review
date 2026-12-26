@@ -1,8 +1,10 @@
 ## 4. Plan checks and dispatch
 
-### Solo execution
+### Single-context execution
 
-For explicit solo, enforce a single current reviewer context throughout. This choice
+For subagent, first follow orchestration/subagent.md. Only the fresh worker
+runs this procedure. For explicit solo, run it in the calling chat. Both use
+one reviewer context for the entire review. This choice
 overrides every preference for separate reviewers below. Do not spawn, delegate,
 use agent-backed exploration, or ask another session to run a check. Normal permitted
 file and Git tools remain available. Do not fall back to delegation on a large diff.
@@ -25,8 +27,9 @@ file and Git tools remain available. Do not fall back to delegation on a large d
 4. Reconcile cross-module gaps and challenge findings in this context under section 6.
    Keep recovery local. When context limits prevent finishing, report remaining IDs
    and paths with their actual status. Use the normal verdict rules and one report.
-   Record zero subagents when confirmed, one reviewer context, actual pass coverage
-   and no independent votes. If a delegate ran, disclose the violation and actual counts.
+   Record one reviewer context, actual pass coverage and no independent votes
+   between checks. In solo expect zero launches. In subagent expect one launch
+   by the parent and zero by the worker. Disclose deviations and actual counts.
 
 
 Apply testPolicy across reviewers, fixes and audits. Default "standard" respects
@@ -66,7 +69,7 @@ Before dispatch, assess browser-css impact even with zero stylesheet changes.
 Trace stylesheet edits, import order, component graph, DOM ancestry, class or attribute
 changes, portals, themes, design system updates, lazy loading, build config and host/remote
 mount order. Include indirect consumers. Skip unrelated logic in auto mode.
-For selected built-in browser-css outside solo, assign a separate read-only CSS reviewer when supported.
+For selected built-in browser-css outside solo and subagent, assign a separate read-only CSS reviewer when supported.
 Otherwise disclose a sequential pass. Respect off and replace. Extend runs separately.
 Inherit mode restrictions. Reassess on each repair. Only the selected built-in CSS reviewer opens reviewers/css/index.md first.
 
@@ -87,7 +90,7 @@ Record distinct actions, render branches, response variants and relevant package
 versions. Include the previous entry when a flow is replaced. Use stable references
 to existing observations. Pass neutral scope to parallel reviewers so they can
 work independently. Reconcile the union of their discoveries in section 6.
-In solo, extend this one inventory as each pass proceeds. When testing is selected
+In solo and subagent, extend this one inventory as each pass proceeds. When testing is selected
 alone, infer reachable outcomes from the relevant implementation within scope.
 Do not turn this step into a separate reviewer, a full-tree scan or a second report.
 
@@ -121,9 +124,10 @@ to configuration/catalog.md. A group describes expertise, not a required process
 | Telemetry | 27 |
 | Dependencies | 28 |
 
-In solo, perform the listed passes locally and go directly to the shared evidence
-duties below. Skip the following delegation instructions.
-For other read-only local and PR reviews, use parallel unless sequential was requested.
+In solo and subagent, perform the listed passes in the single reviewer context
+and go directly to the shared evidence duties. Skip the delegation instructions
+and delegation fallbacks below. Only explicit parallel or sequential schedules
+use multiple reviewers for read-only local and PR reviews.
 In sequential mode wait for each reviewer to finish before starting another.
 Keep fresh contexts where required. In parallel mode, launch fresh read-only subagents for the
 applicable roles even when the diff fits in one read, subject to host rules.
@@ -150,7 +154,7 @@ always requires independence from the writer for verification.
 
 ### Shared evidence duties
 
-Apply these duties directly when working solo. Use the same record format for
+Apply these duties directly in solo and subagent. Use the same record format for
 delegates. Give each reviewer the frozen scope, task intent and relevant evidence:
 
 > For every assigned module identify the affected items and triggered subguides.
@@ -177,7 +181,7 @@ delegates. Give each reviewer the frozen scope, task intent and relevant evidenc
 Give an extension its exact approved skill and resources. Verify it was actually loaded.
 Do not expose other reviewers' conclusions until independent submissions are complete.
 If an extension requires edits, apply only separable review instructions or mark unavailable.
-If the host disallows delegation, apply selected guides sequentially where
+For parallel or sequential, if the host disallows delegation, apply selected guides sequentially where
 permitted. Record the constraint once. Never drop a topic solely due to diff size.
 Send missing or failed results to section 6 for bounded recovery. No extra
 dispatch retries outside that budget. A solo pass never proves independence.

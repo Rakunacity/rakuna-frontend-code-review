@@ -27,7 +27,7 @@ A reviewer vote alone never establishes correctness.
 ### Catch omissions across UI checks
 
 For each selected topic compare the inventory with the actual observations.
-Do this once before closing modules, including in solo without trace.
+Do this once before closing modules, including in solo and subagent without trace.
 
 - For each consumer and action, match reachable and required transitions to
   the UI result, story setup and post-action assertion where applicable. Look
@@ -71,7 +71,7 @@ each expected row a status from its actual result, including solo work.
    UNVERIFIED. Keep disabled and inapplicable topics outside totals with reasons.
 3. **Recover before reporting.** For each recoverable gap, actually perform
    the missing work using sections 3–5 on the same revisions. Include newly
-   discovered checks. Request only missing scope or evidence. For explicit solo, recover only in the current context. Keep any mandatory
+   discovered checks. Request only missing scope or evidence. In solo and subagent, recover only in the original reviewer context. Keep any mandatory
    independent check BLOCKED. Otherwise a permitted local pass suffices unless
    independence is required. Preserve mode, permissions,
    trust and source checks. Do not repeat a blocked action or relax a constraint.

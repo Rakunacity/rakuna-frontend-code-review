@@ -33,6 +33,12 @@ Show a compact table per reviewer with separate finding and question totals. For
 
 For every blocker reference the actual disproof checked and why it failed. Show recovered omissions and unresolved contradictions. Compare expected versus accounted candidate checks separately from the disposition totals. Compact ranges require an unambiguous mapping. If source records, counts or mappings are unavailable, use Unknown for affected totals, identify missing IDs where known and mark the trace INCOMPLETE. Never manufacture counts from the final report or call a correction a merge solely to balance totals.
 
+For subagent, use `TRACE-R2 contexts=1` and a single row named `subagent`
+for the actual worker, including a clean run. The coordinator contributes
+no findings and no row. Count launches separately in the execution summary.
+Never synthesize a worker row on failure. Flag missing evidence or unexpected
+contexts as INCOMPLETE and report actual rows only.
+
 For explicit solo, use `TRACE-R2 contexts=1` with one row named `solo`, even if
 there are no findings or questions. Count distinct original IDs in the shared ledger
 once across all passes. Keep separate module and rule evidence. The reviewer context

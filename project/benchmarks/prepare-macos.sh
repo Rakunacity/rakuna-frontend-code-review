@@ -3,12 +3,15 @@
 # user and copies a private review prompt to the macOS clipboard.
 set -euo pipefail
 if (( $# < 1 || $# > 3 )) || [[ "$1" != /* ]]; then
-  echo "Usage: bash prepare-macos.sh /absolute/repo [parallel|solo] [trace|plain]" >&2
+  echo "Usage: bash prepare-macos.sh /absolute/repo [subagent|parallel|solo] [trace|plain]" >&2
   exit 1
 fi
-schedule=${2-parallel}
-detail=${3-trace}
-case "$schedule" in parallel|solo) ;; *) echo "Expected parallel or solo." >&2; exit 1 ;; esac
+schedule=${2-subagent}
+# Preserve the previous trace default for explicit legacy schedules.
+default_detail=trace
+if [ "$schedule" = subagent ]; then default_detail=plain; fi
+detail=${3-$default_detail}
+case "$schedule" in subagent|parallel|solo) ;; *) echo "Expected subagent, parallel or solo." >&2; exit 1 ;; esac
 case "$detail" in trace|plain) ;; *) echo "Expected trace or plain." >&2; exit 1 ;; esac
 command -v pbcopy >/dev/null
 here=$(cd "$(dirname "$0")" && pwd -P)

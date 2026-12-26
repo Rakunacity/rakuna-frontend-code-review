@@ -104,7 +104,14 @@ for (const [prefix,key,min] of [
 }
 assert(rows.some(r=>r[1]==='telemetry'&&r[4]==='reviewers/telemetry/index.md'))
 assert(rows.some(r=>r[1]==='dependencies'&&r[4]==='reviewers/dependencies/index.md'))
-assert(read('configuration/options.md').includes('| `trace` |'))
+const options = read('configuration/options.md')
+for (const name of ['subagent','solo','parallel','sequential','trace']) {
+  assert(options.includes('| `'+name+'` |'),'Missing option: '+name)
+}
+assert(read('SKILL.md').includes('default to subagent'))
+assert(options.includes('defaults to subagent'))
+assert(visited.has('orchestration/subagent.md'))
+assert(!/^context:\s*fork/m.test(read('SKILL.md')), 'Automatic forking would add a worker to solo')
 assert(read('orchestration/trace.md').includes('Disposition matrix'))
 assert(report.includes('👺')&&report.includes('🚨'))
 console.log('Validated',rules.size,'unique concrete rule IDs, source and naming markers, and trace routing.')

@@ -29,7 +29,13 @@ check_prompt() {
   grep -Fxq "Expected main: $(git -C "$repo" rev-parse main)" "$HOME/prompt"
   grep -Fxq "Expected HEAD: $(git -C "$repo" rev-parse HEAD)" "$HOME/prompt"
   diff -qr ".github/skills/$name" "$HOME/.copilot/skills/$name"
-  if [ "$mode" = solo ]; then
+  if [ "$mode" = subagent ]; then
+    grep -q 'exactly one fresh' "$HOME/prompt"
+    grep -q 'Do not forward parent history' "$HOME/prompt"
+    grep -q 'No nested agents' "$HOME/prompt"
+    grep -q 'Do not fall back' "$HOME/prompt"
+    if grep -Eqi 'parallel|review solo' "$HOME/prompt"; then exit 1; fi
+  elif [ "$mode" = solo ]; then
     grep -q 'Do not launch subagents' "$HOME/prompt"
     if grep -qi parallel "$HOME/prompt"; then exit 1; fi
   else
@@ -37,9 +43,13 @@ check_prompt() {
   fi
 }
 bash "$tool" "$repo" >/dev/null
-check_prompt parallel trace
+check_prompt subagent plain
+for mode in subagent solo parallel; do
+  bash "$tool" "$repo" "$mode" >/dev/null
+  if [ "$mode" = subagent ]; then check_prompt "$mode" plain; else check_prompt "$mode" trace; fi
+done
 touch "$HOME/.copilot/skills/$name/local"
-for mode in solo parallel; do
+for mode in subagent solo parallel; do
   for detail in trace plain; do
     bash "$tool" "$repo" "$mode" "$detail" >/dev/null
     check_prompt "$mode" "$detail"
@@ -50,4 +60,4 @@ cp "$HOME/prompt" "$HOME/before"
 if bash "$tool" "$repo" solo parallel 2>/dev/null; then exit 1; fi
 if bash "$tool" "$repo" unknown 2>/dev/null; then exit 1; fi
 cmp "$HOME/before" "$HOME/prompt"
-echo "Default, solo, parallel, trace, plain, backup and invalid options passed."
+echo "Default subagent, solo, parallel, trace, plain, backup and invalid options passed."
