@@ -23,7 +23,7 @@ Replace `main` with your base branch. To inspect uncommitted work, omit the rang
 
 Run `/rakuna-frontend-code-review configure` to select checks or attach your own reviewers. The [offline form](.github/skills/rakuna-frontend-code-review/assets/configure.html) opens locally after download. Use the [full guide](.github/skills/rakuna-frontend-code-review/README.md) for configuration, fixes, audits and profile settings.
 
-## Quick commands · 4.3 RC7
+## Quick commands · 4.3 RC8
 
 Follow the project's approved design system rules first. Without a local preference, compare exact utilities, tokens, existing props and primitives in that order. Scoped CSS and justified inline values are fallbacks. A nearby scale value is a suggestion to verify. The review names the exact alternative and checks its side effects before recommending a change.
 
@@ -116,3 +116,7 @@ The browser test does not exercise Copilot. Test these cases separately in a dis
 The workflow now explicitly checks task requirements and undisclosed scope, effective library versions and conflicting sources, justified CSS choices, semantic markup, async UI states, partial component replacement, accessible themes and design-system reuse, Storybook documentation and verification evidence, public migrations, portable dependency resolution and corporate telemetry/error reporting. The telemetry reviewer compares the actual SDK contract with product interaction requirements and approval policy; no fixed vendor or organization is assumed. Supply private requirements and approved links or excerpts in the review request when needed, or configure sources for a workspace. For unresolved material source questions the report uses 🚨. Demonstrated naming concerns use 👺.
 
 Reviewers return rule IDs, affected items, source and observations. Trace gives the private original-to-final finding mapping; the normal review validates these records as well. A trace ID or an agent's claim alone is not proof of execution. Verify against the actual tool history. Test this workflow on a representative project before relying on it.
+
+### Проверка изменений
+
+GitHub Actions проверяет структуру скилла при push и pull request. Локальный запуск: `node .github/skills/rakuna-frontend-code-review/scripts/check-layout.cjs`. При изменении инструкций ревьюера, выбора источников или делегирования проведите парную оценку на приватных сценариях с одинаковой задачей и моделью.

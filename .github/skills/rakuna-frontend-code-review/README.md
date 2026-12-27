@@ -19,7 +19,7 @@ If the skill is unavailable, stop and tell me.
 
 Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
 
-## Quick commands · 4.3 RC7
+## Quick commands · 4.3 RC8
 
 Follow the project's approved design system rules first. Without a local preference, compare exact utilities, tokens, existing props and primitives in that order. Scoped CSS and justified inline values are fallbacks. A nearby scale value is a suggestion to verify. The review names the exact alternative and checks its side effects before recommending a change.
 

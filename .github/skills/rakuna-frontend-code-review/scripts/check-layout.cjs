@@ -94,7 +94,6 @@ for (const [prefix,key,min] of [
   ['NAME','reviewers/naming/index.md',4],
   ['API','reviewers/public-api/index.md',4],
   ['COMMENT','reviewers/comments/index.md',2],
-  ['TEL','reviewers/telemetry/index.md',12],
   ['DEP','reviewers/dependencies/index.md',7],
 ]) {
   for (let i = 1; i <= min; ++i) {
@@ -120,7 +119,10 @@ for (const [lo,hi,path] of [
     assert.equal(rules.get(id),path,'Missing or misrouted rule: '+id)
   }
 }
-assert(rows.some(r=>r[1]==='telemetry'&&r[4]==='reviewers/telemetry/index.md'))
+const telemetry = 'reviewers/telemetry/index.md'
+assert(rows.some(r=>r[1]==='telemetry'&&r[4]===telemetry))
+assert(read(telemetry).includes('knowledge/sources.md'), 'Telemetry reviewer must reference source resolution')
+assert(![...rules.values()].includes(telemetry), 'Telemetry criteria must come from the applicable sources')
 assert(rows.some(r=>r[1]==='dependencies'&&r[4]==='reviewers/dependencies/index.md'))
 const options = read('configuration/options.md')
 for (const name of ['subagent','solo','parallel','sequential','trace']) {

@@ -1,7 +1,7 @@
 ---
 name: rakuna-frontend-code-review
 metadata:
-  version: "4.3-RC7"
+  version: "4.3-RC8"
 argument-hint: "review [subagent|solo|parallel|sequential] [trace] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
 description: Review frontend changes in local files, branch diffs or pull requests read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-frontend-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries, telemetry, analytics, dependency portability, requirements and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
 ---

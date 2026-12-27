@@ -1,0 +1,10 @@
+name: Rakuna skill structure
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/skills/rakuna-frontend-code-review/scripts/check-layout.cjs
