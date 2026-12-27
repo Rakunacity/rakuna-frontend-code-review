@@ -19,9 +19,9 @@ If the skill is unavailable, stop and tell me.
 
 Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
 
-## Quick commands · 4.3 RC6
+## Quick commands · 4.3 RC7
 
-For a new custom style, Rakuna checks the active project's utilities, tokens, existing component props and layout or text primitives in that order. Scoped CSS and justified inline values are fallbacks. A nearby scale value is a suggestion to verify. The review names the exact alternative and checks its side effects before recommending a change.
+Follow the project's approved design system rules first. Without a local preference, compare exact utilities, tokens, existing props and primitives in that order. Scoped CSS and justified inline values are fallbacks. A nearby scale value is a suggestion to verify. The review names the exact alternative and checks its side effects before recommending a change.
 
 For UI changes, the review compares each affected component's actual transitions with its stories and test assertions. Findings identify which states are missing and which source governs each disputed library behavior. This works without trace.
 
@@ -43,6 +43,7 @@ If fresh delegation is unavailable, Rakuna stops and asks before a local review.
 | `/rakuna-frontend-code-review review add=team-naming,team-ui` | Include two extra skills |
 | `/rakuna-frontend-code-review review skip=naming` | Omit optional naming checks this time |
 | `/rakuna-frontend-code-review review replace=naming:team-naming` | Use your naming skill instead of the built-in check |
+| `/rakuna-frontend-code-review review subagent only=design-system` | One fresh worker checks design system usage, controls, type, responsive layouts and breakpoint behavior. No trace by default. |
 | `/rakuna-frontend-code-review review only=css,accessibility` | Limit the review to CSS and accessibility, retaining required safeguards |
 | `/rakuna-frontend-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
 | `/rakuna-frontend-code-review configure list` | Show the full catalog grouped by topic |

@@ -13,7 +13,17 @@ Return each affected component/consumer, version/source, specific expected versu
 
 - **DS-07 — Prove migration advice.** Follow each consumer’s resolved dependency through its package README to the matching usage guide or migration entry. Cite this route once per version. Compare runtime exports, permissive declarations, historical examples, and release guidance separately. For changed usage identify the old pattern, supported alternative, and introduction or deprecation release when documented. Explain why apparently conflicting examples do or do not apply. Recheck old workarounds against newly available capabilities. Prefer specific current guidance when its scope is clear. Escalate genuine conflicts under DS-06. Never assume missing release history.
 
-- **DS-08 through DS-10 — Style reuse.** For changed styling or affected style
-  consumers apply `reviewers/style-reuse.md` from the skill root. Include utility
-  classes, tokens, component props and layout or text primitives even if the PR
-  changes no library imports. Reuse the CSS pass results in a shared context.
+## One pass per affected design system
+
+- **DS-11 — Determine local precedence.** Before ranking alternatives, identify the system, actual version, build, theme, wrapper and documented local constraints at each consumer. Follow applicable project policy and approved exceptions, then the matching system guidance. A prop may itself bind a token. Prefer a documented component-first rule over a generic utility preference. Resolve conflicting authority under DS-06. Existing examples alone do not mandate a style.
+
+Take one inventory, including changed native elements, responsive helpers and affected unchanged consumers. For each relevant row below read the named guide from the skill root once, even in focused or plain mode. These are parts of this reviewer. No additional agent, CSS or React pass is required.
+
+| Trigger | Guide | Rules |
+|---|---|---|
+| Style declarations, utilities, type, theme or affected style consumers | reviewers/style-reuse.md | DS-08 through DS-10 |
+| Layout, queries, grid, density, breakpoint definitions, responsive logic or version changes affecting these | reviewers/frontend/responsive.md | DS-12 through DS-18 |
+| JS or framework viewport, media, size, subscription or breakpoint logic, including wrappers and affected callers | reviewers/frontend/viewport.md | DS-19 through DS-30 |
+| Type styles, text, controls or affected equivalents | reviewers/frontend/type-controls.md | DS-31 and DS-32 |
+
+Close each relevant candidate against the local API and evidence. Preserve distinct affected instances when grouping. Merge overlapping DS-02/32, DS-07/18 and related responsive results by remedy. Keep optional notifications separate from proven defects. Do not treat a policy preference as a functional regression. For untriggered families record the reason together. If another selected pass already collected evidence, reuse it.

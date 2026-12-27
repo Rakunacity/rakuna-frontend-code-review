@@ -4,7 +4,7 @@ Shared by the selected CSS and Design system passes. Run once per affected consu
 a shared context. Keep the search within the requested scope. For independent passes
 reconcile evidence by element, state and property before reporting.
 
-## DS-08 · Find equivalent implementations
+- **DS-08 — Find equivalent implementations.**
 
 Inspect added or changed declarations in CSS, modules, preprocessors, CSS-in-JS,
 JSX style objects, arbitrary utility literals, and affected existing consumers.
@@ -14,7 +14,9 @@ Follow actual imports, compiled or generated utilities, tokens, component props,
 wrappers and primitives for this consumer's resolved release. Include unchanged
 stylesheets and the project theme. Cache this lookup per version and scope.
 
-Use the first **available, approved and behavior-preserving** option in this order.
+Follow the applicable project and system preference first, including prop-first
+or recipe-first contracts. When no priority is specified, use the first
+**available, approved and behavior-preserving** option below.
 Respect explicit requirements and documented exceptions. Do not churn correct
 usage already using a supported system API solely to move up this list.
 
@@ -43,7 +45,7 @@ RTL, density, theme and encapsulation where relevant. Compare extra effects such
 as line height, margins, z-index and direct-child structure. A matching number
 alone is insufficient. Never suggest importing another library for a single rule.
 
-## DS-09 · Look for near values
+- **DS-09 — Look for near values.**
 
 For fixed spacing and font sizes outside the applicable scale, compare like units
 under the actual theme. Resolve aliases, root size and density first. Never assume
@@ -56,7 +58,7 @@ border widths, offsets, z-index, percentages or a required optical correction.
 An optional approximation is advisory and needs confirmation before editing.
 Honor mandated geometry, accessible target size and approved exceptions.
 
-## DS-10 · Validate the recommendation
+- **DS-10 — Validate the recommendation.**
 
 For each distinct instance give path and line, current declaration, exact class,
 token, prop or component invocation, governing source and effect. Explain a

@@ -102,6 +102,24 @@ for (const [prefix,key,min] of [
     assert.equal(rules.get(id),key,'Missing or misrouted rule: '+id)
   }
 }
+const design = 'reviewers/frontend/design-system.md'
+assert.equal(rows[14][1], 'design-system')
+assert.equal(rows[14][4], design)
+assert(read('configuration/options.md').includes('only=design-system'))
+assert(read('orchestration/dispatch.md').includes('only=design-system'))
+for (const [lo,hi,path] of [
+  [8,10,'reviewers/style-reuse.md'],
+  [11,11,design],
+  [12,18,'reviewers/frontend/responsive.md'],
+  [19,30,'reviewers/frontend/viewport.md'],
+  [31,32,'reviewers/frontend/type-controls.md']
+]) {
+  if (path !== design) assert(read(design).includes(path),'Missing focused guide '+path)
+  for (let num=lo; num<=hi; num++) {
+    const id = 'DS-'+String(num).padStart(2,'0')
+    assert.equal(rules.get(id),path,'Missing or misrouted rule: '+id)
+  }
+}
 assert(rows.some(r=>r[1]==='telemetry'&&r[4]==='reviewers/telemetry/index.md'))
 assert(rows.some(r=>r[1]==='dependencies'&&r[4]==='reviewers/dependencies/index.md'))
 const options = read('configuration/options.md')
