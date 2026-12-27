@@ -2,7 +2,7 @@
 
 Review main...HEAD in this repository only.
 Repository: <ABSOLUTE_REPOSITORY_PATH>
-Expected skill version: 4.3-RC5
+Expected skill version: 4.3-RC6
 Expected main: <MAIN_SHA>
 Expected HEAD: <HEAD_SHA>
 

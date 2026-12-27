@@ -19,7 +19,9 @@ If the skill is unavailable, stop and tell me.
 
 Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
 
-## Quick commands · 4.3 RC5
+## Quick commands · 4.3 RC6
+
+For a new custom style, Rakuna checks the active project's utilities, tokens, existing component props and layout or text primitives in that order. Scoped CSS and justified inline values are fallbacks. A nearby scale value is a suggestion to verify. The review names the exact alternative and checks its side effects before recommending a change.
 
 For UI changes, the review compares each affected component's actual transitions with its stories and test assertions. Findings identify which states are missing and which source governs each disputed library behavior. This works without trace.
 

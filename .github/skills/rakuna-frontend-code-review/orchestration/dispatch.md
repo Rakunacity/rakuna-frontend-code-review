@@ -65,6 +65,9 @@ styles, localized content, API clients, identity, caches, deployment and exports
 flows first. Select naming on new or renamed symbols or files and, unless naming.detectNamingDrift is false, when behavior changes under
 an unchanged name. Deduplicate an already assigned naming extension by revision and scope.
 Prefer dedicated passes for checks 15 and 22–28. Respect off, replace and extend. Explicitly route telemetry when changed operations/interactions reach established reporting or indicated product event policy, even if no event call changed. Route dependencies for manifest, lock, resolver, artifact, workspace or build changes. If applicability is uncertain, inspect only enough evidence to resolve it; report N/A with evidence when absent. For a changed UI library consumer select design-system and affected CSS/testing/async checks. Include relevant unchanged consumers and their resolved versions.
+When styles change, check for a design system in the affected workspace even
+without new imports. In auto mode include design-system for relevant utilities,
+tokens or component style APIs. Share source locations across selected passes.
 Before dispatch, assess browser-css impact even with zero stylesheet changes.
 Trace stylesheet edits, import order, component graph, DOM ancestry, class or attribute
 changes, portals, themes, design system updates, lazy loading, build config and host/remote

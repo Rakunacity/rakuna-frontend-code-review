@@ -39,6 +39,10 @@ Do this once before closing modules, including in solo and subagent without trac
   guidance to the observed behavior. Require a reason to dismiss competing
   evidence. Carry an unresolved binding contradiction into the source questions.
   A reviewer cannot close it by recommending one side.
+- For selected style checks reconcile candidate values with the applicable
+  API or selector and its source. Preserve exact alternatives in the final text.
+  Resolve conflicts with dead-code suggestions before recommending removal
+  of a reusable class. Keep non-equivalent near matches out of automatic fixes.
 - Compare these results with the actual report text. Restore missing owners,
   transitions, payload differences or competing sources under their finding.
   A broad list attached to a screen cannot account for unnamed child states.

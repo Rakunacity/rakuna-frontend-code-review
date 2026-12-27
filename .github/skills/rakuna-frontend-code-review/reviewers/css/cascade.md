@@ -39,3 +39,7 @@ priority rules that still win, or a build emitting identical order despite sourc
 - **CSS-03 — Selector and stacking hygiene.** Identify overly specific or structure-dependent selectors, unnecessary global scope, hardcoded values bypassing theme or spacing tokens and arbitrary z-index values bypassing the established overlay scale. Show how this increases coupling or prevents safe overrides; do not invent an observed visual defect. Prefer scoped simpler selectors and project tokens. Verify theme variants, exceptional vendor selectors and isolation before recommending changes.
 
 - **CSS-04 — Verify the proposed change.** For a proposed priority or specificity reduction identify the winning declaration now, the winner after the proposed removal and the intended value in each affected state. Include relevant file order, layer, media or theme condition. If removing priority changes the required value, identify the conflicting declaration and propose a change that preserves the intended appearance. Record uncertain ordering as a verification gap.
+
+For CSS-01 and CSS-03, apply the shared property search in `reviewers/style-reuse.md`
+from the skill root within CSS scope, including CSS-only reviews. Reuse existing
+results for this snapshot. Respect disabled topics and replacements.

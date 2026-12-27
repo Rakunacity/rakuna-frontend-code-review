@@ -23,7 +23,9 @@ Replace `main` with your base branch. To inspect uncommitted work, omit the rang
 
 Run `/rakuna-frontend-code-review configure` to select checks or attach your own reviewers. The [offline form](.github/skills/rakuna-frontend-code-review/assets/configure.html) opens locally after download. Use the [full guide](.github/skills/rakuna-frontend-code-review/README.md) for configuration, fixes, audits and profile settings.
 
-## Quick commands · 4.3 RC5
+## Quick commands · 4.3 RC6
+
+For a new custom style, Rakuna checks the active project's utilities, tokens, existing component props and layout or text primitives in that order. Scoped CSS and justified inline values are fallbacks. A nearby scale value is a suggestion to verify. The review names the exact alternative and checks its side effects before recommending a change.
 
 For UI changes, the review compares each affected component's actual transitions with its stories and test assertions. Findings identify which states are missing and which source governs each disputed library behavior. This works without trace.
 

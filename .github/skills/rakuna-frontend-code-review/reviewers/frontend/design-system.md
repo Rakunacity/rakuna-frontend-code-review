@@ -12,3 +12,8 @@ Detect shared design systems (internal or public) and supported primitives from 
 Return each affected component/consumer, version/source, specific expected versus actual behavior, verified alternative, exceptions and remaining evidence gaps. Record findings per component or distinct cause; a generic recommendation to use the design system is insufficient.
 
 - **DS-07 — Prove migration advice.** Follow each consumer’s resolved dependency through its package README to the matching usage guide or migration entry. Cite this route once per version. Compare runtime exports, permissive declarations, historical examples, and release guidance separately. For changed usage identify the old pattern, supported alternative, and introduction or deprecation release when documented. Explain why apparently conflicting examples do or do not apply. Recheck old workarounds against newly available capabilities. Prefer specific current guidance when its scope is clear. Escalate genuine conflicts under DS-06. Never assume missing release history.
+
+- **DS-08 through DS-10 — Style reuse.** For changed styling or affected style
+  consumers apply `reviewers/style-reuse.md` from the skill root. Include utility
+  classes, tokens, component props and layout or text primitives even if the PR
+  changes no library imports. Reuse the CSS pass results in a shared context.

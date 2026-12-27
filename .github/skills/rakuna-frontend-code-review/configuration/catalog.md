@@ -38,7 +38,7 @@ Keep unrelated reviewer bindings separate. For audit-only, use applicable checks
 | 12 | react | React | React components or hooks | reviewers/frontend/react.md |
 | 13 | async-ui | Async UI | requests or UI state | reviewers/frontend/async-ui.md |
 | 14 | component-api | Component API | props or composition | reviewers/frontend/component-api.md |
-| 15 | design-system | Design system | UI library or tokens | reviewers/frontend/design-system.md |
+| 15 | design-system | Design system | UI library, tokens, utilities or affected style consumers | reviewers/frontend/design-system.md |
 | 16 | accessibility | Accessibility | interactive UI | reviewers/accessibility/index.md |
 | 17 | nextjs | Next.js | Next.js workspace and relevant route or rendering | reviewers/frontend/nextjs.md |
 | 18 | browser-css | CSS Reviewer & Browser | style impact, DOM, browser or locale | reviewers/css/index.md |
