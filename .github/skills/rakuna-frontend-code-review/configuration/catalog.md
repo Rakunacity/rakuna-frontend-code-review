@@ -1,12 +1,14 @@
 # 2. Catalog and routing
 
 The table is metadata. Resolve each file relative to this skill only after selection.
-Core rows 1–8 default on. Frontend rows 9–21 and 25 default auto. Rows 22–24 and 26–28 default auto independently of frontend settings.
+Core rows 1–8 default on. Frontend rows 9–21 and 25 default auto. Rows 22–24 and 26–29 default auto independently of frontend settings.
 Use schema 2 checks[id].mode first, then legacy frontend on/off/auto for frontend rows 9–21 and 25 only.
 For public-api in auto, trace changed exports to a package entry point, supported deep import
 or shared consumer. A local export alone does not prove public exposure. If a relevant
 boundary is uncertain, check it without assuming a breaking change.
 Use the following rules on every pass, including repeat reviews. In auto mode select telemetry when code introduces or changes an operation or interaction covered by existing reporting or an indicated event policy, even when no reporter call changed. Inspect package metadata, imports, wrapper evidence and relevant nearby code to decide applicability. Select dependencies for any effective install/resolver/version change, even outside frontend settings.
+
+In Auto, select documentation for docs or example edits and any change to install, build, startup, public API or behavior, environment, configuration, linked assets or routes. Include moves and deletions. Check affected root and package guides even when no documentation changed. Apply independently of frontend settings.
 
 - off — skip the category and its bound extensions entirely.
 - auto — select only for relevant workspace and impact, including indirect consumers.
@@ -52,3 +54,4 @@ Keep unrelated reviewer bindings separate. For audit-only, use applicable checks
 | 26 | naming | Naming | new names or changed meaning, including contract boundaries | reviewers/naming/index.md |
 | 27 | telemetry | Telemetry & Analytics | async operations, error reporting, user interactions, event policy or shared reporting SDK | reviewers/telemetry/index.md |
 | 28 | dependencies | Dependency Resolution & Versions | manifests, lockfiles, workspace resolver, package or build changes, local artifacts | reviewers/dependencies/index.md |
+| 29 | documentation | Documentation Integrity | docs, examples, commands, public behavior, environment or referenced paths | reviewers/documentation/index.md |

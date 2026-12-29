@@ -13,6 +13,7 @@ for browser-css. Resolve equivalent unambiguous natural language the same way.
 | `sequential` | Run one reviewer at a time, waiting for each to finish before launching the next. |
 | `solo` | Run every selected check in the current context. No subagents or delegated tools in any stage. |
 | `trace` | Include a private per-rule evidence and finding-disposition appendix for this review, without changing scope or scheduling. |
+| `only=documentation` | Focus on guide accuracy, including unchanged documentation affected by code changes. Respect mandatory checks and bindings. |
 | `only=design-system` | Select #15 and its bindings alone, subject to mandatory checks. Its linked guides are part of the same pass. |
 | `only=css,accessibility` | Restrict a read-only local or PR review to these categories and their bindings. Label the result focused and list the scope. Never imply whole-change clearance. |
 | `add=team-naming,team-ui` | Include these extra reviewers alongside normal checks. Match approved standalone IDs first, otherwise resolve exact external skill names. |

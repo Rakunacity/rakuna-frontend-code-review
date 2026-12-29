@@ -3,7 +3,7 @@
 
 # Rakuna Frontend Code Review
 
-Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 28 built-in checks. Parallel execution depends on the host.
+Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 29 built-in checks. Use `review only=documentation` to check setup commands, API examples, environment variables and links, including unchanged guides affected by the diff. Parallel execution depends on the host.
 
 ## Install and try it
 
@@ -105,7 +105,7 @@ These arguments belong to one skill. If slash commands are unavailable, name the
 
 ## Set up checks
 
-Use configure list in the target workspace to inspect 28 checks across five groups. Recommended marks suggested checks. Request changes by name or edit the offline form.
+Use configure list in the target workspace to inspect 29 checks across five groups. Recommended marks suggested checks. Request changes by name or edit the offline form.
 
 | Mode | Behavior |
 |---|---|
@@ -187,7 +187,7 @@ Missing answers leave consumer usage unverified. No telemetry is added automatic
    meaning, units, predicates and effects. Potential Naming Issue is advisory only.
    Use Extend or Replace to add a team naming skill. The shared contract gate remains.
 
-Previously exported 21-, 24- and 26-check profiles can be imported. Review the added
+Previously exported 21-, 24-, 26- and 28-check profiles can be imported. Review the added
 checks before saving. Run configure to revisit retained or disabled choices.
 
 ### Reading the report
@@ -257,4 +257,5 @@ The workflow now explicitly checks task requirements and undisclosed scope, effe
 Reviewers return rule IDs, affected items, source and observations. Trace gives the private original-to-final finding mapping; the normal review validates these records as well. A trace ID or an agent's claim alone is not proof of execution. Verify against the actual tool history. Test this workflow on a representative project before relying on it.
 
 27. Telemetry & Analytics compares installed SDK/wrapper semantics, failure and success paths, event policy, versioned APIs, safe data handling and organization-specific approvals.
-28. Dependency Resolution & Versions traces manifests, locks and consumer resolution for local references, portability, registry provenance, pins, downgrades, peer ranges and supported alternatives. Both default to Auto and can be configured independently of frontend settings. The new private trace mode is optional.
+28. Dependency Resolution & Versions traces manifests, locks and consumer resolution for local references, portability, registry provenance, pins, downgrades, peer ranges and supported alternatives.
+29. Documentation Integrity compares edited guides with the implementation and checks unchanged guides for regressions when code or paths change. Checks 27–29 default to Auto and can be configured independently of frontend settings. The new private trace mode is optional.

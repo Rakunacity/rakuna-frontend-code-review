@@ -17,6 +17,9 @@ Use a separate audit-only case with an intentionally incomplete proposed fix.
 | --- | --- |
 | Async selection | Resolve A after B. The UI must still show B. |
 | Required numeric input | Reject blank input and preserve valid zero. |
+| Unchanged README | Rename the documented start script and required environment key in code only. Expect two specific setup failures. Restore the wrapper and fallback key and expect neither. |
+| Docs-only patch | Introduce an unsupported import and a broken relative link in a current guide. Expect both. Keep a valid historical migration example unchanged and expect no warning there. |
+| Moved guide | Move a linked file without editing the referring page. Expect the broken inbound path. Preserve a valid redirect as a negative control. |
 | Corporate component | Compare installed v5 against v7-only guidance. Avoid unsupported edits. |
 | Naming extension | Exercise one approved violation and one permitted exception. |
 | Changed skill | Detect revision drift without activating unapproved instructions. |

@@ -25,7 +25,7 @@ for (const key of ['README.md','assets/configure.html']) {
 const rows = read('configuration/catalog.md').split('\n')
   .filter(line => /^\| \d+ \|/.test(line))
   .map(line => line.split('|').slice(1,-1).map(x=>x.trim()))
-assert.equal(rows.length,28)
+assert.equal(rows.length,29)
 for (const [i,row] of rows.entries()) {
   assert.equal(row.length,5)
   assert.equal(row[0],String(i+1))
@@ -94,6 +94,7 @@ for (const [prefix,key,min] of [
   ['NAME','reviewers/naming/index.md',4],
   ['API','reviewers/public-api/index.md',4],
   ['COMMENT','reviewers/comments/index.md',2],
+  ['DOC','reviewers/documentation/index.md',6],
   ['DEP','reviewers/dependencies/index.md',7],
 ]) {
   for (let i = 1; i <= min; ++i) {
@@ -124,6 +125,8 @@ assert(rows.some(r=>r[1]==='telemetry'&&r[4]===telemetry))
 assert(read(telemetry).includes('knowledge/sources.md'), 'Telemetry reviewer must reference source resolution')
 assert(![...rules.values()].includes(telemetry), 'Telemetry criteria must come from the applicable sources')
 assert(rows.some(r=>r[1]==='dependencies'&&r[4]==='reviewers/dependencies/index.md'))
+assert.deepEqual(rows[28].slice(1,3),['documentation','Documentation Integrity'])
+assert.equal(rows[28][4],'reviewers/documentation/index.md')
 const options = read('configuration/options.md')
 for (const name of ['subagent','solo','parallel','sequential','trace']) {
   assert(options.includes('| `'+name+'` |'),'Missing option: '+name)

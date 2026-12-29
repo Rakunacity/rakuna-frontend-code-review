@@ -3,7 +3,7 @@
 
 # Rakuna Frontend Code Review
 
-Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 28 built-in checks. Parallel execution depends on the host.
+Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 29 built-in checks. Use `review only=documentation` to check setup commands, API examples, environment variables and links, including unchanged guides affected by the diff. Parallel execution depends on the host.
 
 ## Install and try it
 

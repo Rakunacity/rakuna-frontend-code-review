@@ -64,7 +64,7 @@ library contracts even outside entry files. Select critical-ui for changes affec
 styles, localized content, API clients, identity, caches, deployment and exports. Identify high-impact
 flows first. Select naming on new or renamed symbols or files and, unless naming.detectNamingDrift is false, when behavior changes under
 an unchanged name. Deduplicate an already assigned naming extension by revision and scope.
-Prefer dedicated passes for checks 15 and 22–28. Respect off, replace and extend. Explicitly route telemetry when changed operations/interactions reach established reporting or indicated product event policy, even if no event call changed. Route dependencies for manifest, lock, resolver, artifact, workspace or build changes. If applicability is uncertain, inspect only enough evidence to resolve it; report N/A with evidence when absent. For a changed UI library consumer select design-system and affected CSS/testing/async checks. Include relevant unchanged consumers and their resolved versions.
+Prefer dedicated passes for checks 15 and 22–29. Respect off, replace and extend. Explicitly route telemetry when changed operations/interactions reach established reporting or indicated product event policy, even if no event call changed. Route dependencies for manifest, lock, resolver, artifact, workspace or build changes. If applicability is uncertain, inspect only enough evidence to resolve it; report N/A with evidence when absent. For a changed UI library consumer select design-system and affected CSS/testing/async checks. Include relevant unchanged consumers and their resolved versions.
 For only=design-system, keep #15 as the sole optional category throughout selection,
 handoff, validation and recovery. Default-on rows do not override a focus. Read
 related CSS, JS, docs and tests as evidence within #15. Do not dispatch their
@@ -84,11 +84,11 @@ Inherit mode restrictions. Reassess on each repair. Only the selected built-in C
 Dispatch only selected categories and enabled standalone reviewers matching changed files or affected consumers via any workspace-relative when glob (legacy enabled defaults true). Recompute impact
 after fixes. Give each reviewer just the selected paths for its assignment.
 The orchestrator resolves the actual task requirements or asks the user for the missing source under section 3 before judging scope. Keep independent analysis moving while awaiting answers. The orchestrator is the assigned reviewer for local passes. Only the assigned reviewer opens the matching files. Never bulk-read references or
-preload inactive bodies. The offline form and README are user resources, outside review context.
+preload inactive bodies. The offline form and this skill’s own README are user resources, outside review context.
 Run the full applicable set initially. Bound parallelism by host capacity and available context.
 
 Before reading reviewer conclusions, inventory affected items from the specified revisions. Use changed exports, removals, changed behavior and supported entry points to find affected unchanged consumers within allowed scope. For replacements include both paths. For each applicable topic, pass its neutral list of paths/symbols to its assigned reviewer. Reviewers extend it when they discover other affected items. Do not pass diagnoses.
-For selected built-ins, Testing owns story reachability, docs and assertions, Frontend owns runtime states, Dead code owns retention paths, and Design system owns version-specific recommendations. Cross-check their results after the selected passes finish. Include testing when a changed component has unchanged stories or tests, and dead-code when an old caller disappears even without deletions. Respect scope filters, replacements and exclusions.
+For selected built-ins, Documentation owns guide accuracy and reverse checks of unchanged READMEs, Testing owns story reachability, Storybook docs and assertions, Frontend owns runtime states, Dead code owns retention paths, and Design system owns version-specific recommendations. Cross-check their results after the selected passes finish. Include testing when a changed component has unchanged stories or tests, and dead-code when an old caller disappears even without deletions. Respect scope filters, replacements and exclusions.
 
 ### Affected UI inventory
 
@@ -131,6 +131,7 @@ to configuration/catalog.md. A group describes expertise, not a required process
 | Naming | 26 |
 | Telemetry | 27 |
 | Dependencies | 28 |
+| Documentation | 29 |
 
 In solo and subagent, perform the listed passes in the single reviewer context
 and go directly to the shared evidence duties. Skip the delegation instructions
