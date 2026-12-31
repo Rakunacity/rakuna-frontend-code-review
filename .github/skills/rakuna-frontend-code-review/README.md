@@ -43,6 +43,7 @@ If fresh delegation is unavailable, Rakuna stops and asks before a local review.
 | `/rakuna-frontend-code-review review add=team-naming,team-ui` | Include two extra skills |
 | `/rakuna-frontend-code-review review skip=naming` | Omit optional naming checks this time |
 | `/rakuna-frontend-code-review review replace=naming:team-naming` | Use your naming skill instead of the built-in check |
+| `/rakuna-frontend-code-review review subagent only=coverage,testing` | Check test selection, assertions, stale identifiers, mocks and browser journeys with one reviewer. |
 | `/rakuna-frontend-code-review review subagent only=design-system` | One fresh worker checks design system usage, controls, type, responsive layouts and breakpoint behavior. No trace by default. |
 | `/rakuna-frontend-code-review review only=css,accessibility` | Limit the review to CSS and accessibility, retaining required safeguards |
 | `/rakuna-frontend-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
@@ -63,6 +64,12 @@ Review reports separate agent counts, execution order, independence and coverage
 In subagent and solo, approved extensions run in the reviewing context. Checks requiring their own independent agent stay blocked. Other schedules prefer a fresh agent for custom reviewers, replacements and extensions. Select **Require independent review** to block that assignment if the host cannot provide one. Otherwise a local pass can count toward coverage. A module counts as complete only when all applicable items have supporting evidence. Partial, skipped, blocked and unverified modules remain visible. Host support varies. If an unexpected setup dialog blocks review or the execution summary is missing, treat that run as unverified.
 
 When upgrading, move the previous installation out of skill discovery after preserving local edits. Keep only the new folder active.
+
+## Checking test effectiveness
+
+Coverage maps changed outcomes to the assertions that should catch regressions. Testing traces affected cases from the test script or CI job through discovery, registration and asynchronous completion. It checks stale locators, wrong-record matches, false passes and the distinct value of browser tests. Configuration-only changes can trigger Testing. Both checks reuse suite evidence.
+
+For a focused review use `review only=coverage,testing`. The report distinguishes a product defect, a broken test and missing evidence. Static review cannot confirm a passing run. Existing test permissions still apply.
 
 ## Review evidence
 

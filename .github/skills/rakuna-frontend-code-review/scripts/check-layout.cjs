@@ -87,6 +87,8 @@ for (const [prefix,key,min] of [
   ['CON','reviewers/core/concurrency.md',4],
   ['ASYNC','reviewers/frontend/async-ui.md',6],
   ['DS','reviewers/frontend/design-system.md',7],
+  ['COV','reviewers/core/coverage.md',3],
+  ['TEST','reviewers/frontend/testing.md',12],
   ['STORY','reviewers/frontend/testing.md',7],
   ['CSS','reviewers/css/cascade.md',4],
   ['A11Y','reviewers/accessibility/index.md',3],
@@ -102,6 +104,10 @@ for (const [prefix,key,min] of [
     assert.equal(rules.get(id),key,'Missing or misrouted rule: '+id)
   }
 }
+for (const [id,file] of [['coverage','reviewers/core/coverage.md'], ['testing','reviewers/frontend/testing.md']]) {
+  assert(rows.some(row=>row[1]===id && row[4]===file), 'Missing test reviewer binding: '+id)
+}
+assert(read('configuration/options.md').includes('only=coverage,testing'))
 const design = 'reviewers/frontend/design-system.md'
 assert.equal(rows[14][1], 'design-system')
 assert.equal(rows[14][4], design)

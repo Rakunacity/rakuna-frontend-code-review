@@ -8,6 +8,8 @@ or shared consumer. A local export alone does not prove public exposure. If a re
 boundary is uncertain, check it without assuming a breaking change.
 Use the following rules on every pass, including repeat reviews. In auto mode select telemetry when code introduces or changes an operation or interaction covered by existing reporting or an indicated event policy, even when no reporter call changed. Inspect package metadata, imports, wrapper evidence and relevant nearby code to decide applicability. Select dependencies for any effective install/resolver/version change, even outside frontend settings.
 
+In Auto, select testing for changes affecting test discovery, execution or assertions, including CI-only and runner configuration changes, shared fixtures, identifiers, page objects and unchanged tests of changed UI. Check the effective project setup before inferring a test obligation.
+
 In Auto, select documentation for docs or example edits and any change to install, build, startup, public API or behavior, environment, configuration, linked assets or routes. Include moves and deletions. Check affected root and package guides even when no documentation changed. Apply independently of frontend settings.
 
 - off — skip the category and its bound extensions entirely.
@@ -33,7 +35,7 @@ Keep unrelated reviewer bindings separate. For audit-only, use applicable checks
 | 5 | boundaries | Security boundaries | data or trust boundaries | reviewers/core/boundaries.md |
 | 6 | compatibility | Compatibility | public contracts | reviewers/core/compatibility.md |
 | 7 | impact | Blast radius | shared consumers | reviewers/core/impact.md |
-| 8 | coverage | Test coverage | changed behavior | reviewers/core/coverage.md |
+| 8 | coverage | Test coverage | changed behavior or protection | reviewers/core/coverage.md |
 | 9 | javascript | JavaScript | JS or TS | reviewers/frontend/javascript.md |
 | 10 | readability | Readability | JS or TS expressions | reviewers/frontend/readability.md |
 | 11 | typescript | TypeScript | TS sources | reviewers/frontend/typescript.md |
@@ -46,7 +48,7 @@ Keep unrelated reviewer bindings separate. For audit-only, use applicable checks
 | 18 | browser-css | CSS Reviewer & Browser | style impact, DOM, browser or locale | reviewers/css/index.md |
 | 19 | security | Security | changes to browser input handling, data flow to requests, rendering of untrusted content or navigation | reviewers/security/index.md |
 | 20 | performance | Performance | render or loading cost | reviewers/frontend/performance.md |
-| 21 | testing | Testing | UI behavior (even without a test suite), stories, mocks or tests | reviewers/frontend/testing.md |
+| 21 | testing | Testing | UI behavior with or without tests, stories, mocks, test execution, CI selection or E2E | reviewers/frontend/testing.md |
 | 22 | dead-code | Dead Code | lost uses, ignored results, configuration, assets, jobs or contracts | reviewers/dead-code/index.md |
 | 23 | comments | Comment Quality | changed logic, contracts, documentation or comments | reviewers/comments/index.md |
 | 24 | public-api | Library & Public API | package entry points, libraries or shared contracts | reviewers/public-api/index.md |

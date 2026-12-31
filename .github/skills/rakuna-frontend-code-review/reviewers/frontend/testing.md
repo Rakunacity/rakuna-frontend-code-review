@@ -1,29 +1,31 @@
 # Testing
 
-When tests are absent, trace the changed UI path statically and propose a
-minimal regression check with a trigger and observable assertion. Core coverage
-does not replace this pass. Lack of tests alone is no product defect.
+Review affected tests even when only production code, a shared helper, test configuration or CI changed. Include unchanged consumers. If no suite exists, trace the UI path statically and suggest a minimal regression check. Missing tests alone do not prove a product defect.
 
-Exercise user-visible outcomes and failure paths. Avoid mocks that bypass the
-  behavior under review. Run relevant browser checks only in an authorized test environment.
+Reuse runner and ownership evidence per affected suite. Check both the current and previous contract. Apply relevant checks only. Follow mode, testPolicy and trust limits. In PR mode use static inspection and existing revision-matched CI evidence only.
 
-Compare the test double with the dependency it replaces. Identify exactly which
-event, validation, layout or rendering contract the double bypasses. A stub that
-always resolves cannot verify the retry UI. State the uncovered behavior and propose
-one focused check against the actual boundary. Treat this as a coverage gap unless
-a reachable defect or binding test requirement is demonstrated.
+## Discovery and execution
 
-Look for production changes that hide runner limitations. A shortcut that skips
-drawing a chart under test can hide real rendering failures. Check supported runtimes,
-SSR and intentional fallback paths first. Prefer a faithful test adapter or browser
-test when appropriate. Never weaken production guarantees to get a passing test.
+- **TEST-01 — Reach the file.** Starting from each relevant local script and CI job, resolve workspace, working directory, installed runner/version, inherited projects, include/exclude patterns, path filters, tags and shards. Trace affected specs back to those entry points. Check renames and moved files. Distinguish discoverable locally, selected in a given CI lane and observed running. Check other jobs and intentional schedules before reporting a gap.
+- **TEST-02 — Reach the case.** Follow registration through imports, suite factories, parameter tables, fixtures and hooks to the actual case body. Look for an uncalled scenario helper, a callback returned instead of invoked, an empty table or conditions preventing registration. Check generated or dynamic registration and framework discovery. When cases have external IDs, verify renames against the consuming suite, filters or test inventory. Absence of a direct caller alone proves nothing.
+- **TEST-03 — Check selection and enforcement.** Resolve focused or skipped cases (such as .only, .skip or xit where supported), inherited suite flags, environment guards, filters, quarantine and fail-on-focus settings. Name the affected targets. Distinguish a job rejected by the runner from a silently narrowed run. Check zero-test success, swallowed exits, allowed failures and reused results. Verify expected scope before calling an omission a regression. If external CI settings are unavailable, qualify the conclusion.
 
-For changed stories check request handlers, fixture versions and expected initial state.
-A deliberate offline scenario is valid. For newly visible content verify the real
-lookup path, not just literal stub output. Report which screens were actually observed.
-Static checks alone cannot establish what a browser rendered.
+## Assertions and maintenance
 
-Trace a concrete trigger and a nearby valid case. Return evidence under section 6, or record the scope checked and any gaps.
+- **TEST-04 — Try to make it pass incorrectly.** For each changed behavior, identify the production effect and the assertion that would fail if it were absent or wrong. Trace early exits, conditional assertions, empty loops and caught errors. Check whether a negative assertion passes before the action completes or a positive one was true before it began. Respect valid implicit assertions, framework retries and intentional smoke tests.
+- **TEST-05 — Follow asynchronous completion.** Determine whether the runner waits for the action, callback, promise, rejection and assertion, and whether a failure reaches the runner. Check missing returns or awaits, async iteration, fake timers, unhandled errors and callbacks that never fire. Respect command queues, returned promises and completion hooks. Never require await by syntax alone.
+- **TEST-06 — Resolve identifiers in both directions.** Trace changed IDs, test attributes such as data-testid, accessible names, roles, routes, fixture keys and expected records to affected selectors and assertions, and vice versa. Follow page objects, shared constants, configured attribute names, localization and aliases. Distinguish no match, ambiguous match and a match on the wrong element or record. Check renamed or reused IDs even if a stale value still resolves. Verify identity after sorting, filtering or re-rendering. Cite both ends of a mismatch.
+- **TEST-07 — Compare before and after.** Check removed assertions, relaxed matchers, refreshed snapshots, changed fixtures and broadened selectors against the behavior still promised. Ask which wrong output would now pass. Accept a focused snapshot or replacement test that catches the same regression. Do not treat every snapshot update as suspicious.
+- **TEST-08 — Verify the real branch.** Trace mocks, providers, layout measurements, validation, clocks and rendering shortcuts. Check whether setup actually enters the intended branch. A hidden or zero-size element can send a boundary test through an empty-list fallback. Check production changes that bypass runner limitations against legitimate platform, SSR and fallback behavior. Prefer a faithful adapter or browser check when needed.
+
+## End-to-end value
+
+- **TEST-09 — Identify the journey.** Derive the claimed boundary from the scenario and project requirements. Follow user action through the real integration to an observable result. A click, request, status code or visible control alone may miss a failed transaction. For persistence claims check a fresh read of the same record. For failure or recovery claims check the corresponding user outcome.
+- **TEST-10 — Challenge doubles.** Identify exactly what each intercept, seed or mock replaces. If it manufactures the result being asserted, name the untested boundary. Preserve intentional UI-only tests that exercise real client behavior against controlled responses. A mock does not invalidate unrelated assertions.
+- **TEST-11 — Check determinism.** Trace fixed sleeps, retries, arbitrary first matches, state shared across cases, ordering and parallel data collisions to a concrete false pass or intermittent failure. Prefer an observable readiness signal and independent setup. Check runner isolation and built-in waits first. Distinguish a plausible race from observed flakiness.
+- **TEST-12 — Check incremental value.** Compare the risk and failure detected with existing lower-level and browser checks. Preserve unique browser, routing, accessibility, integration and deployment coverage. Suggest consolidation only when the same regression is protected elsewhere and no distinct contract is lost. Treat cost alone as advisory. Apply the same standard regardless of authorship.
+
+For each supported issue give the test location, broken link in the execution path, concrete failure or false pass, and smallest corrective check. Try a nearby valid control. Distinguish evidence of collection, execution and meaningful protection. Never infer one from another. Reconcile with Coverage under section 6 and report each root cause once.
 
 ## Storybook and documentation
 

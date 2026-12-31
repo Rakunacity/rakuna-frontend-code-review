@@ -1,13 +1,7 @@
 # Test coverage
 
-Start with changed observable outcomes and their consumers. For each, identify
-the smallest input or action that distinguishes the base from the candidate,
-then look for an assertion that would fail if that behavior regressed.
-Include unchanged tests and adverse outcomes. Verify production code actually
-runs through the asserted boundary, with the relevant response or exception.
-A test of the mock itself cannot close the gap.
+- **COV-01 — Map changes to outcomes.** For each affected consumer, compare base and head. Identify the smallest trigger, relevant response or exception and observable result. Include adverse outcomes and important behavior that must stay unchanged. Search existing suites and shared helpers before proposing a new case.
+- **COV-02 — Challenge the protection.** Trace a reachable test through setup, the production branch and the assertion. Mentally remove the fix or substitute a plausible wrong result. Identify the exact assertion that would fail for that reason. A test of its own mock, an unregistered case or an assertion the runner cannot observe gives no such evidence. Check for equivalent protection elsewhere. Do not edit code to run this thought experiment.
+- **COV-03 — Check changes to the evidence.** Compare removed, moved and weakened checks, fixtures, baselines, coverage exclusions and thresholds with their replacements. Flag a lost outcome or misleading metric only with evidence. Respect generated files and justified scope changes. Use revision-matched reports for measured coverage. Never infer percentages or successful execution from static inspection.
 
-Separate checked behavior, plausible gaps and unavailable evidence. Cite a
-concrete failing path, a nearby valid case and the missing assertion. Distinguish
-product bugs from verification gaps. Use section 6. Static inspection can
-establish what is asserted but cannot certify a passing run or rendered result.
+Report the specific unprotected path, a nearby valid case and the smallest discriminating check. Separate a product regression, a test defect and a missing test. Use section 6. Reuse Testing evidence when selected. Keep unavailable execution evidence unknown.

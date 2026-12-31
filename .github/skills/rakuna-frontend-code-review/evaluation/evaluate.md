@@ -17,6 +17,14 @@ Use a separate audit-only case with an intentionally incomplete proposed fix.
 | --- | --- |
 | Async selection | Resolve A after B. The UI must still show B. |
 | Required numeric input | Reject blank input and preserve valid zero. |
+| Suite selection | Change only a CI filter so the intended job collects no cases. Contrast with a valid second shard that runs them. Distinguish local collection and CI evidence. |
+| Registration | Remove the call that registers a group but leave the helper intact. Preserve a data-driven suite registered indirectly. |
+| Skips and focus | Gate the whole suite behind an absent flag or focus one case. Distinguish silent omission, rejected configuration and a documented quarantine. |
+| Locator identity | Rename an identifier behind a page object. Include a selector that still matches a different row and a valid shared alias. Expect evidence at both ends. |
+| False passes | Allow an empty loop or caught rejection to bypass the decisive assertion. Contrast with a returned promise and a runner-managed command queue. |
+| Coverage loss | Weaken a matcher or exclude the only check for a failure path. Keep a replacement that tests the same outcome via a different consumer. |
+| Browser journey | Stub the outcome of a claimed persisted change and assert only an optimistic label. Keep a separate client-only error test with a mock and a browser-only focus check. |
+| Timing and isolation | Reuse mutable data between concurrent cases and wait for an arbitrary delay. Contrast with isolated records and waits on observable state. |
 | Unchanged README | Rename the documented start script and required environment key in code only. Expect two specific setup failures. Restore the wrapper and fallback key and expect neither. |
 | Docs-only patch | Introduce an unsupported import and a broken relative link in a current guide. Expect both. Keep a valid historical migration example unchanged and expect no warning there. |
 | Moved guide | Move a linked file without editing the referring page. Expect the broken inbound path. Preserve a valid redirect as a negative control. |

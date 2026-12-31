@@ -30,23 +30,31 @@ const run = source => vm.runInContext(source,context)
 const read = () => JSON.parse(run('serialize()'))
 const set = value => {context.importValue=JSON.stringify(value);run('load(importValue)')}
 const first=read()
-assert.equal(first.format,'review-selection-v5')
-assert.equal(Object.keys(first.checks).length,28)
-assert.equal(first.checks.telemetry.mode,'auto')
-assert.equal(first.checks.dependencies.mode,'auto')
+assert.equal(first.format,'review-selection-v6')
+assert.equal(Object.keys(first.checks).length,29)
+for (const id of ['coverage','testing','telemetry','dependencies','documentation']) {
+  assert.equal(first.checks[id].mode,'auto',id)
+}
 assert.equal(first.checks.nextjs.mode,'off')
-const previous = JSON.parse(JSON.stringify(first))
-previous.format='review-selection-v4'
-delete previous.checks.telemetry
-delete previous.checks.dependencies
-previous.checks.naming.mode='off'
-set(previous)
-const migrated=read()
-assert.equal(migrated.format,'review-selection-v5')
-assert.equal(migrated.checks.naming.mode,'off')
-assert.equal(migrated.checks.telemetry.mode,'auto')
-assert.equal(migrated.checks.dependencies.mode,'auto')
-const updated = JSON.parse(JSON.stringify(migrated))
+for (const [format,missing] of [
+  ['review-selection-v4',['telemetry','dependencies','documentation']],
+  ['review-selection-v5',['documentation']]
+]) {
+  const previous = structuredClone(first)
+  previous.format=format
+  for (const id of missing) delete previous.checks[id]
+  previous.checks.naming.mode='off'
+  previous.checks.testing.mode='off'
+  if (previous.checks.telemetry) previous.checks.telemetry.mode='on'
+  set(previous)
+  const migrated=read()
+  assert.equal(migrated.format,first.format)
+  for (const id of missing) assert.deepEqual(migrated.checks[id],first.checks[id])
+  for (const [id,check] of Object.entries(previous.checks)) assert.deepEqual(migrated.checks[id],check)
+}
+const updated = structuredClone(first)
+updated.checks.documentation.mode='off'
+updated.checks.testing.mode='on'
 updated.checks.dependencies.mode='off'
 updated.checks.telemetry.mode='extend'
 updated.checks.telemetry.skill='team-telemetry'
@@ -63,4 +71,4 @@ collision.custom=[{id:'dependencies',skill:'custom',enabled:true,when:['**/*.ts'
 set(collision)
 assert.match(element('message').textContent,/Invalid/)
 assert.deepEqual(read(),updated)
-console.log('Validated v5 selection, v4 migration, new defaults, independent extension and atomic rejection.')
+console.log('Validated v6 selection, v4/v5 migration, new defaults, independent extension and atomic rejection.')
