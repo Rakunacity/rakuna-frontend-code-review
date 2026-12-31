@@ -1,7 +1,7 @@
 ---
 name: rakuna-frontend-code-review
 metadata:
-  version: "4.3-RC8"
+  version: "4.3-RC9"
 argument-hint: "review [subagent|solo|parallel|sequential] [trace] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
 description: Review frontend changes in local files, branch diffs or pull requests read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-frontend-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries, telemetry, analytics, dependency portability, documentation accuracy, requirements and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
 ---
@@ -79,7 +79,9 @@ current user only. Preserve the requested scope and mode. For configure with
 options use the same rules before preview. Never treat a URL query as options.
 End reviews with the execution summary. Omit this tool's name, version and signature from ordinary reports and PR drafts. For an explicit trace or retrospective evidence request, use orchestration/trace.md for a separate private diagnostic appendix; never add that appendix to PR comments.
 Use this checklist in memory for each review round, including solo reviews.
-- [ ] Record the scope, applicable checks and exclusions before analysis.
+- [ ] Record scope, applicable checks and exclusions. After source and requirement
+      discovery, prioritize selected Critical UI per orchestration/dispatch.md.
+      Record the actual first pass or parallel batch and any deviations.
 - [ ] Record each per-rule and per-candidate result as it arrives. Keep missing work unchecked. Retain original reviewer evidence and a disposition for every returned finding. For trace, expose these records in the private appendix.
 - [ ] Recheck selection against actual changes, then recover missing work
       under section 6 before edits or the final report. Reconcile again.

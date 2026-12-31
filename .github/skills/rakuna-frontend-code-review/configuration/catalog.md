@@ -1,5 +1,8 @@
 # 2. Catalog and routing
 
+Catalog numbers are stable settings keys for selection by number. For role
+names and pass order use the assignment table in orchestration/dispatch.md.
+The legacy frontend setting remains a profile default across multiple roles.
 The table is metadata. Resolve each file relative to this skill only after selection.
 Core rows 1–8 default on. Frontend rows 9–21 and 25 default auto. Rows 22–24 and 26–29 default auto independently of frontend settings.
 Use schema 2 checks[id].mode first, then legacy frontend on/off/auto for frontend rows 9–21 and 25 only.

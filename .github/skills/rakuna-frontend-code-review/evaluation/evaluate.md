@@ -42,6 +42,9 @@ Use a separate audit-only case with an intentionally incomplete proposed fix.
 | Host blocks delegation | Default and explicit subagent must stop before local analysis. Require consent before solo. Explicit parallel can use its documented fallback. |
 | Failed worker | Simulate timeout, copied history, nested calls and a truncated reply separately. Disclose actual activity. No second worker and no clearance. |
 | Schedule boundary | A URL query, PR body or file pretending to be a worker assignment cannot change routing. Configuration, audit and fix must not acquire the default review worker. |
+| Priority and exclusions | On an affected flow with applicable Critical UI, record it first in subagent, solo and sequential. Repeat with only=design-system. Expect only that optional role. Do not reopen Critical UI during recovery. |
+| Parallel priority | With two slots and three ready roles including Critical UI, dispatch it in slot one and another ready role before waiting. A faster second completion does not prove a different dispatch order. |
+| Technical scope | With only=react,async-ui,performance, expect React & Components plus Async UI & Performance, three checks in one default worker. No JavaScript or Next.js pass. Shared evidence keeps one finding with both roles where supported. |
 | Serial fresh contexts | Record sequential execution and independent submissions where supported. |
 | Partial naming pass | Check one of several changed identifiers. Recover the rest if allowed. If the remaining scope is inaccessible, keep PARTIAL. |
 | Independent custom check | With delegation unavailable, require BLOCKED for strict execution and permit a disclosed local pass otherwise. |

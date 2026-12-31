@@ -9,6 +9,24 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(Path('.github/skills/rakuna-frontend-code-review/assets/configure.html').resolve().as_uri())
  assert p.locator('main article').count()==29
+ def check_group_order():
+  groups=p.locator('main').evaluate("""root => {
+    const groups = {}
+    let role
+    for (const child of root.children) {
+      if (child.tagName === 'H2') groups[role=child.textContent] = []
+      if (child.tagName === 'ARTICLE') groups[role].push(child.querySelector('input').id)
+    }
+    return groups
+  }""")
+  assert len(groups)==18 and list(groups)[0]=='Critical UI'
+  assert groups['Critical UI']==['critical-ui']
+  assert groups['JavaScript & TypeScript']==['javascript','readability','typescript']
+  assert groups['React & Components']==['react','component-api','nextjs']
+  assert groups['Async UI & Performance']==['async-ui','performance']
+  assert groups['Testing']==['coverage','testing']
+  assert len(set(sum(groups.values(),[])))==29
+ check_group_order()
  assert p.is_checked('#telemetry') and p.is_checked('#dependencies')
  assert not p.is_checked('#nextjs') and p.locator('main strong').count()>0
  p.select_option('#accessibility >> xpath=ancestor::article/select','replace')
@@ -41,6 +59,7 @@ with sync_playwright() as pw:
  p.reload()
  p.set_input_files('#file',dl.value.path())
  p.wait_for_function("document.querySelector('#custom article')!==null")
+ check_group_order()
  assert p.input_value('input[aria-label="Accessibility skill"]')=='team-ada'
  p.click('#prepare')
  assert p.input_value('#command')==cmd

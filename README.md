@@ -23,7 +23,24 @@ Replace `main` with your base branch. To inspect uncommitted work, omit the rang
 
 Run `/rakuna-frontend-code-review configure` to select checks or attach your own reviewers. The [offline form](.github/skills/rakuna-frontend-code-review/assets/configure.html) opens locally after download. Use the [full guide](.github/skills/rakuna-frontend-code-review/README.md) for configuration, fixes, audits and profile settings.
 
-## Quick commands · 4.3 RC8
+## Quick commands · 4.3 RC9
+
+After scope and requirements discovery, run **Critical UI** first when selected and ready. It traces the user's task and recovery paths. In parallel mode it
+gets the first available slot alongside other ready reviewers. Focused reviews
+keep their selected scope.
+
+The former Frontend role now has three specializations. To review just one,
+use the existing check IDs.
+
+| Specialization | Focused command |
+|---|---|
+| JavaScript & TypeScript | `/rakuna-frontend-code-review review only=javascript,readability,typescript` |
+| React & Components | `/rakuna-frontend-code-review review only=react,component-api,nextjs` |
+| Async UI & Performance | `/rakuna-frontend-code-review review only=async-ui,performance` |
+
+There are 18 roles covering 29 checks. Each check keeps its ID and settings.
+The default review still uses one worker. Its summary gives the observed first
+pass and identifies the roles supporting each finding.
 
 Follow the project's approved design system rules first. Without a local preference, compare exact utilities, tokens, existing props and primitives in that order. Scoped CSS and justified inline values are fallbacks. A nearby scale value is a suggestion to verify. The review names the exact alternative and checks its side effects before recommending a change.
 

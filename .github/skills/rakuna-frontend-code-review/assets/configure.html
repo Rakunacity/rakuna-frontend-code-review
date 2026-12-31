@@ -119,8 +119,13 @@ function renderCustom(){
 }
 $('add').onclick=()=>{hasCustom=true;custom.push({id:'',skill:'',when:['**/*.java'],enabled:true});renderCustom();$('custom').lastChild.children[2].focus()}
 function count(){$('count').textContent=Object.values(checks).filter(c=>c.mode!=='off').length+' of '+catalog.length}
-function render(){renderCustom();main.replaceChildren();catalog.forEach(([id,name,h],i)=>{
-if(i===26)main.append(el('h2','Telemetry, dependencies and documentation'));if(i===24)main.append(el('h2','User flows and naming'));if(i===21)main.append(el('h2','Maintenance and libraries'));if(i===0||i===8)main.append(el('h2',i?'Frontend':'Core'));
+// Presentation order only. Keep catalog order stable for saved selections.
+const reviewRoles=[["Critical UI",[25]],["Core",[1,2,3,4]],["Architecture",[5,6,7]],["JavaScript & TypeScript",[9,10,11]],["React & Components",[12,14,17]],["Async UI & Performance",[13,20]],["Design System",[15]],["Testing",[8,21]],["Accessibility",[16]],["CSS",[18]],["Security",[19]],["Dead Code",[22]],["Comments",[23]],["Public API",[24]],["Naming",[26]],["Telemetry",[27]],["Dependencies",[28]],["Documentation",[29]]]
+function render(){renderCustom();main.replaceChildren()
+for(const [role,numbers] of reviewRoles){
+main.append(el('h2',role))
+for(const number of numbers){
+const [id,name]=catalog[number-1]
 let c=checks[id],row=el('article'),lab=el('label'),box=el('input'),title=el('span',name),sel=el('select'),path=el('input');
 box.type='checkbox';box.checked=c.mode!=='off';box.id=id;
 if(c.reason)title.append(el('strong','Recommended'),el('small',c.reason));
@@ -130,7 +135,8 @@ path.type='text';path.placeholder='Skill name or path to SKILL.md';path.value=c.
 const {suggestions,suggest}=picker(c,path)
 const independence=independentChoice(c,name)
 function sync(){suggestions.hidden=true;sel.disabled=!box.checked;c.mode=box.checked?sel.value:'off';independence.hidden=path.hidden=!['extend','replace'].includes(c.mode);count()}
-box.onchange=sel.onchange=sync;path.oninput=()=>{c.skill=path.value.trim();suggest()};path.onkeydown=e=>{if(e.key==="Escape")suggestions.hidden=true};row.append(lab,sel,path,independence,suggestions);main.append(row);sync()})}
+box.onchange=sel.onchange=sync;path.oninput=()=>{c.skill=path.value.trim();suggest()};path.onkeydown=e=>{if(e.key==="Escape")suggestions.hidden=true};row.append(lab,sel,path,independence,suggestions);main.append(row);sync()
+}}}
 let generation=0
 const hasProjects=()=>['explicit','hybrid'].includes($('scope').value)
 $('scope').onchange=()=>{$('locations').hidden=!hasProjects()}

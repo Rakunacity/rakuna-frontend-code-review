@@ -12,10 +12,9 @@ file and Git tools remain available. Do not fall back to delegation on a large d
 1. Use normal discovery, selection, source checks and exclusions. Use the ownership
    table as a checklist of applicable passes. Do not simulate separate people.
 2. Keep one in-memory inventory of revisions, paths, sources, and evidence references.
-   Use table order except for affected UI: defer the Testing pass until after
-   selected Frontend and Design system passes. Then reuse their consumer and
-   transition inventory. Skip disabled roles as usual. Load selected guides
-   and triggered subguides only as needed. Reuse exact observations across modules on the
+   Follow the role table below, skipping unselected checks. Testing reuses
+   the consumers and transitions of earlier passes when available.
+   Load selected guides and triggered subguides only as needed. Reuse exact observations across modules on the
    same snapshot. Re-read narrowly if evidence is missing, stale or lost to compaction.
    Record distinct rule and candidate outcomes against the shared evidence. Avoid
    generating separate role reports or copying the full diff into each pass.
@@ -88,7 +87,7 @@ preload inactive bodies. The offline form and this skill’s own README are user
 Run the full applicable set initially. Bound parallelism by host capacity and available context.
 
 Before reading reviewer conclusions, inventory affected items from the specified revisions. Use changed exports, removals, changed behavior and supported entry points to find affected unchanged consumers within allowed scope. For replacements include both paths. For each applicable topic, pass its neutral list of paths/symbols to its assigned reviewer. Reviewers extend it when they discover other affected items. Do not pass diagnoses.
-For selected built-ins, Documentation owns guide accuracy and reverse checks of unchanged READMEs, Coverage owns behavior-to-assertion gaps, Testing owns test discovery, execution, assertions, end-to-end value, story reachability and Storybook docs, Frontend owns runtime states, Dead code owns retention paths, and Design system owns version-specific recommendations. Cross-check their results after the selected passes finish. In Auto, include testing for affected unchanged suites and for changes to test selection or execution alone, including CI and runner configuration. Include dead-code when an old caller disappears even without deletions. Respect scope filters, replacements and exclusions.
+For selected built-ins, Documentation owns guide accuracy and reverse checks of unchanged READMEs, Coverage owns behavior-to-assertion gaps, Testing owns test discovery, execution, assertions, end-to-end value, story reachability and Storybook docs, React & Components owns rendering and component contracts, Async UI & Performance owns operation states and runtime cost, JavaScript & TypeScript owns language and type safety, Dead Code owns retention paths, and Design System owns version-specific recommendations. Cross-check their results after the selected passes finish. In Auto, include testing for affected unchanged suites and for changes to test selection or execution alone, including CI and runner configuration. Include dead-code when an old caller disappears even without deletions. Respect scope filters, replacements and exclusions.
 
 ### Affected UI inventory
 
@@ -111,33 +110,43 @@ guide reads and attempts. An assigned task stays open until supported.
 
 ### Assign work under host limits
 
-Use these default ownership groups for selected built-ins only. Numbers refer
-to configuration/catalog.md. A group describes expertise, not a required process.
+Filter the table by resolved check IDs in configuration/catalog.md. Preserve
+row order and omit empty roles. Keep selected replacements in their check's
+slot and respect extensions. A role groups checks and grants no extra scope.
 
 | Role | Checks |
 |---|---|
-| Core | 1–4 |
-| Architecture | 5–7 |
+| Critical UI | 25 |
+| Core | 1, 2, 3, 4 |
+| Architecture | 5, 6, 7 |
+| JavaScript & TypeScript | 9, 10, 11 |
+| React & Components | 12, 14, 17 |
+| Async UI & Performance | 13, 20 |
+| Design System | 15 |
 | Testing | 8, 21 |
-| Frontend | 9–14, 17, 20 |
-| Design system | 15 |
 | Accessibility | 16 |
 | CSS | 18 |
 | Security | 19 |
-| Dead code | 22 |
+| Dead Code | 22 |
 | Comments | 23 |
 | Public API | 24 |
-| Critical UI | 25 |
 | Naming | 26 |
 | Telemetry | 27 |
 | Dependencies | 28 |
 | Documentation | 29 |
 
+After discovering scope and requirements, verifying sources and selecting
+checks, start with Critical UI if selected and ready. In serial execution
+trace the affected user journey before technical analysis.
+Respect exclusions and prerequisites. Record the observed first pass or first
+parallel batch and explain any deviation. When a pass is blocked, continue with
+ready work. Recovery handles missing checks without restarting completed passes.
+
 In solo and subagent, perform the listed passes in the single reviewer context
 and go directly to the shared evidence duties. Skip the delegation instructions
 and delegation fallbacks below. Only explicit parallel or sequential schedules
 use multiple reviewers for read-only local and PR reviews.
-In sequential mode wait for each reviewer to finish before starting another.
+In sequential mode follow table order and wait for each reviewer to finish before starting another.
 Keep fresh contexts where required. In parallel mode, launch fresh read-only subagents for the
 applicable roles even when the diff fits in one read, subject to host rules.
 Share original requirements, scope, diff and verified guide locations. Avoid
@@ -147,8 +156,9 @@ fallbacks below. The parallel option alone does not require strict independence
 or override a binding that does. Never create extra roles to inflate counts.
 
 Prefer fresh reviewers for distinct roles and each approved custom skill.
-In parallel mode dispatch all ready independent roles up to
-available capacity before waiting for results. If concurrency is limited, queue
+In parallel mode use table order for dispatch priority. Give ready Critical UI
+the first slot. Fill all remaining slots with ready independent roles before
+waiting for results. Completion order is unconstrained. If concurrency is limited, queue
 remaining roles as slots free up. Serial launches in fresh contexts still
 allow independence. Never bypass a host limit by splitting a prohibited task.
 If agents are restricted, group compatible roles or work locally in sequence.

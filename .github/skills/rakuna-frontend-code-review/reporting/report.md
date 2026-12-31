@@ -37,6 +37,8 @@ in the user's language, including clean and incomplete runs. No follow-up needed
   solo run and unknown for unavailable counts.
 - State the requested schedule and whether it was default or explicit. Include
   observed execution, deviations and any fallback with its authorization.
+  Name the first observed review role or first parallel batch. Use unknown
+  if unrecorded. Planned order and guide reads alone are insufficient.
 - For subagent, the parent reports observed total launches, peak concurrency,
   completion and the worker's reported nested launches separately. A successful
   run has one worker, zero nested launches and one reviewing context. The
@@ -53,8 +55,11 @@ in the user's language, including clean and incomplete runs. No follow-up needed
   any unmet independence requirements. Scheduling alone says nothing about this.
 - Modules — all requested checks completed? YES, NO or UNKNOWN. Give completed
   / expected with names of missing, partial, unverified or blocked checks and
-  reasons. List completed checks grouped by agent or local pass. Distinguish
-  disabled and inapplicable checks from the denominator. Count each expected
+  reasons. Group completed checks by role in orchestration/dispatch.md.
+  Keep check IDs and compact finding references for each supporting role.
+  Distinguish a role's own evidence from reuse of a shared observation.
+  Count a shared finding once. Never infer independent discovery from overlap.
+  Distinguish disabled and inapplicable checks from the denominator. Count each expected
   assignment once per round, including custom reviewers. Do not count retries,
   mere file reads, unsupported completion claims or unrelated findings. Verify
   each assigned topic against its returned check and result. A permitted local

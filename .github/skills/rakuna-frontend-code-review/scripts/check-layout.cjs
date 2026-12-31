@@ -35,12 +35,32 @@ for (const [i,row] of rows.entries()) {
 for (const col of [1,4]) assert.equal(new Set(rows.map(r=>r[col])).size,rows.length)
 const ownership = read('orchestration/dispatch.md').split('### Assign work under host limits')[1]
 assert(ownership,'Missing reviewer assignment table')
-const assigned = ownership.split('\n').filter(line=>/^\| [A-Za-z]+.*? \| [0-9]/.test(line))
-  .flatMap(line=>line.split('|')[2].trim().split(', ').flatMap(part=>{
-    const [start,end=start]=part.split('–').map(Number)
-    return Array.from({length:end-start+1},(_,i)=>start+i)
-  }))
+const roles = ownership.split('\n')
+  .filter(line => /^\| [^|]+ \| [0-9]/.test(line))
+  .map(line => {
+    const [, name, ids] = line.split('|')
+    return [name.trim(), ids.split(',').map(Number)]
+  })
+assert.equal(roles.length, 18)
+const byRole = new Map(roles)
+assert.equal(byRole.size, roles.length, 'Duplicate role')
+const assigned = roles.flatMap(([, ids]) => ids)
 assert.deepEqual(assigned.sort((a,b)=>a-b),rows.map(r=>Number(r[0])),'Every check needs one owner')
+const idsFor = name => byRole.get(name).map(n => rows[n-1][1])
+assert.equal(roles[0][0], 'Critical UI', 'Critical UI gets first priority when applicable')
+assert.deepEqual(idsFor('Critical UI'), ['critical-ui'])
+assert(!byRole.has('Frontend'))
+assert.deepEqual(idsFor('JavaScript & TypeScript'), ['javascript','readability','typescript'])
+assert.deepEqual(idsFor('React & Components'), ['react','component-api','nextjs'])
+assert.deepEqual(idsFor('Async UI & Performance'), ['async-ui','performance'])
+assert.deepEqual(idsFor('Testing'), ['coverage','testing'])
+const order = roles.map(([name]) => name)
+for (const name of ['JavaScript & TypeScript','React & Components','Async UI & Performance','Design System']) {
+  assert(byRole.has(name) && order.indexOf(name) < order.indexOf('Testing'), name+' must precede Testing')
+}
+const pickerRoles = read('assets/configure.html').match(/^const reviewRoles=(.*)$/m)
+assert(pickerRoles, 'Missing role groups in picker')
+assert.deepEqual(JSON.parse(pickerRoles[1]), roles, 'Picker and review roles differ')
 const sample=JSON.parse(read('configuration/configure.md').split('Use this JSON shape')[1].split('```json')[1].split('```')[0])
 for(const reviewer of sample.reviewers) assert(!rows.some(r=>r[1]===reviewer.id),'Built-in ID collision')
 const picker = read('assets/configure.html').match(/^const catalog=(\[.*?\]\])/m)
@@ -62,7 +82,7 @@ walk('SKILL.md')
 for (const key of files) {
   if (key.endsWith('.md') && key!=='README.md') assert(visited.has(key),'Unreachable: '+key)
 }
-console.log('Validated',rows.length,'reviewers and',visited.size,'reachable Markdown files.')
+console.log('Validated',roles.length,'roles,',rows.length,'checks and',visited.size,'reachable Markdown files.')
 
 const version = read('SKILL.md').match(/^  version: "([^"]+)"$/m)?.[1]
 assert(version, 'Missing metadata version')

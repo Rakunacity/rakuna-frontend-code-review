@@ -37,9 +37,9 @@ For a React SPA without Next.js, leave nextjs unchecked even in a mixed monorepo
 Recommend browser-css for UI workspaces including indirect style imports, even when no CSS file changed. Preserve the existing browser-css ID and saved modes.
 Use metadata only. Never read check bodies to populate the picker.
 
-Only for the explicit list, show all 29 checks as five readable text groups
-(Core, Frontend, Maintenance and libraries, User flows and naming, Telemetry, dependencies and documentation) plus configured
-extras. Show human-readable names, IDs, effective modes and bindings. Indicate
+Only for the explicit list, group all 29 checks by the 18 roles in the
+assignment table in orchestration/dispatch.md, plus configured extras.
+Read that table as metadata only. Keep the original catalog numbers and IDs. Show human-readable names, IDs, effective modes and bindings. Indicate
 Recommended and give a short reason based on workspace evidence. Do not infer
 TypeScript from JavaScript, React or transitive dependencies. Never ask for
 29 checkbox answers, duplicate host numbering or claim boxes are preselected.
