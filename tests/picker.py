@@ -8,7 +8,25 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(Path('.github/skills/rakuna-frontend-code-review/assets/configure.html').resolve().as_uri())
- assert p.locator('main article').count()==28
+ assert p.locator('main article').count()==29
+ def check_group_order():
+  groups=p.locator('main').evaluate("""root => {
+    const groups = {}
+    let role
+    for (const child of root.children) {
+      if (child.tagName === 'H2') groups[role=child.textContent] = []
+      if (child.tagName === 'ARTICLE') groups[role].push(child.querySelector('input').id)
+    }
+    return groups
+  }""")
+  assert len(groups)==18 and list(groups)[0]=='Critical UI'
+  assert groups['Critical UI']==['critical-ui']
+  assert groups['JavaScript & TypeScript']==['javascript','readability','typescript']
+  assert groups['React & Components']==['react','component-api','nextjs']
+  assert groups['Async UI & Performance']==['async-ui','performance']
+  assert groups['Testing']==['coverage','testing']
+  assert len(set(sum(groups.values(),[])))==29
+ check_group_order()
  assert p.is_checked('#telemetry') and p.is_checked('#dependencies')
  assert not p.is_checked('#nextjs') and p.locator('main strong').count()>0
  p.select_option('#accessibility >> xpath=ancestor::article/select','replace')
@@ -31,7 +49,9 @@ with sync_playwright() as pw:
  assert prefix=='/rakuna-frontend-code-review configure import'
  obj=json.loads(data)
  assert obj['custom'][0]['when']==['**/*.java']
- assert obj['format']=='review-selection-v5' and len(obj['checks'])==28
+ assert obj['format']=='review-selection-v6' and len(obj['checks'])==29
+ for check in ('documentation','coverage','testing'):
+  assert p.is_checked('#'+check) and obj['checks'][check]['mode']=='auto'
  assert obj['checks']['telemetry']['mode']=='auto' and obj['checks']['dependencies']['mode']=='auto'
  assert obj['checks']['accessibility']['mode']=='replace' and obj['checks']['naming']['mode']=='extend'
  with p.expect_download() as dl:p.click('#save')
@@ -39,6 +59,7 @@ with sync_playwright() as pw:
  p.reload()
  p.set_input_files('#file',dl.value.path())
  p.wait_for_function("document.querySelector('#custom article')!==null")
+ check_group_order()
  assert p.input_value('input[aria-label="Accessibility skill"]')=='team-ada'
  p.click('#prepare')
  assert p.input_value('#command')==cmd
@@ -64,12 +85,15 @@ with sync_playwright() as pw:
   assert 'Invalid' in p.inner_text('#message'),(target,key)
   p.click('#prepare')
   assert p.input_value('#command')==cmd
- legacy=json.loads(data)
- legacy['format']='review-selection-v4'
- del legacy['checks']['telemetry'],legacy['checks']['dependencies']
- paste(legacy)
- p.click('#prepare')
- assert p.input_value('#command')==cmd
+ for version,missing in [('v4',('telemetry','dependencies','documentation')),('v5',('documentation',))]:
+  legacy=json.loads(data)
+  legacy['format']='review-selection-'+version
+  for key in missing: del legacy['checks'][key]
+  p.uncheck('#testing')
+  paste(legacy)
+  assert p.is_checked('#testing') and p.is_checked('#documentation')
+  p.click('#prepare')
+  assert p.input_value('#command')==cmd
  partial=json.loads(data)
  del partial['custom'],partial['checks']['naming']['requireIndependent']
  paste(partial)
@@ -81,5 +105,5 @@ with sync_playwright() as pw:
  p.set_viewport_size({'width':390,'height':844})
  assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
  assert not errors,errors
- print('Chromium picker, replace, extend, Java, message, roundtrip, stale state, independence, six invalid imports, v4 migration, partial import and mobile width OK')
+ print('Chromium picker, replace, extend, Java, message, roundtrip, stale state, independence, six invalid imports, v4/v5 migration, partial import and mobile width OK')
  b.close()

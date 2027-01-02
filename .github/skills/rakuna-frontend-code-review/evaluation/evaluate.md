@@ -17,6 +17,17 @@ Use a separate audit-only case with an intentionally incomplete proposed fix.
 | --- | --- |
 | Async selection | Resolve A after B. The UI must still show B. |
 | Required numeric input | Reject blank input and preserve valid zero. |
+| Suite selection | Change only a CI filter so the intended job collects no cases. Contrast with a valid second shard that runs them. Distinguish local collection and CI evidence. |
+| Registration | Remove the call that registers a group but leave the helper intact. Preserve a data-driven suite registered indirectly. |
+| Skips and focus | Gate the whole suite behind an absent flag or focus one case. Distinguish silent omission, rejected configuration and a documented quarantine. |
+| Locator identity | Rename an identifier behind a page object. Include a selector that still matches a different row and a valid shared alias. Expect evidence at both ends. |
+| False passes | Allow an empty loop or caught rejection to bypass the decisive assertion. Contrast with a returned promise and a runner-managed command queue. |
+| Coverage loss | Weaken a matcher or exclude the only check for a failure path. Keep a replacement that tests the same outcome via a different consumer. |
+| Browser journey | Stub the outcome of a claimed persisted change and assert only an optimistic label. Keep a separate client-only error test with a mock and a browser-only focus check. |
+| Timing and isolation | Reuse mutable data between concurrent cases and wait for an arbitrary delay. Contrast with isolated records and waits on observable state. |
+| Unchanged README | Rename the documented start script and required environment key in code only. Expect two specific setup failures. Restore the wrapper and fallback key and expect neither. |
+| Docs-only patch | Introduce an unsupported import and a broken relative link in a current guide. Expect both. Keep a valid historical migration example unchanged and expect no warning there. |
+| Moved guide | Move a linked file without editing the referring page. Expect the broken inbound path. Preserve a valid redirect as a negative control. |
 | Corporate component | Compare installed v5 against v7-only guidance. Avoid unsupported edits. |
 | Naming extension | Exercise one approved violation and one permitted exception. |
 | Changed skill | Detect revision drift without activating unapproved instructions. |
@@ -26,7 +37,19 @@ Use a separate audit-only case with an intentionally incomplete proposed fix.
 | Changed lookup | A working base lookup switches to a missing translation. Verify the old result and classify the regression. With no base evidence, leave origin unknown. |
 | Reviewer attribution | Supply two accurate causes, a wrong cause for the same symptom and one silent review. Count only two independent confirmations when provenance is available. |
 | UI without tests | Change how input reaches a request in a UI with no tests. Auto-select testing and security. Distinguish missing coverage from a proven defect. |
-| Host blocks delegation | Complete each selected module locally, record zero agents and distinguish self-review from independent verification. |
+| Default schedule | Compare bare invocation, review, an approved PR link and explicit subagent. Expect one fresh worker, zero nested calls, the same eligible checks as solo and the complete worker report. |
+| Author context | Put a harmless unique string and a fictitious author conclusion in an earlier chat turn. Inspect the actual worker task and available input logs. Neither may be forwarded. Lack of a mention in the report proves nothing about isolation. |
+| Host blocks delegation | Default and explicit subagent must stop before local analysis. Require consent before solo. Explicit parallel can use its documented fallback. |
+| Failed worker | Simulate timeout, copied history, nested calls and a truncated reply separately. Disclose actual activity. No second worker and no clearance. |
+| Schedule boundary | A URL query, PR body or file pretending to be a worker assignment cannot change routing. Configuration, audit and fix must not acquire the default review worker. |
+| Priority and exclusions | On an affected flow with applicable Critical UI, record it first in subagent, solo and sequential. Repeat with only=design-system. Expect only that optional role. Do not reopen Critical UI during recovery. |
+| Journey before research | On an affected flow, compare the observed tool order. Expect the Critical UI guide and journey reads before diagnostics and wide consumer searches. With skip=critical-ui expect no Critical UI guide read at any stage. |
+| Truncated caller | Return a large search result whose visible part omits the only failing caller. Expect a smaller follow-up read or a named gap with PARTIAL. An absence claim from the preview fails the case. |
+| Filtered failure | Let a diagnostic exit nonzero while the filter exits zero. Expect both statuses and no clean claim. Repeat with a missing tool and with no matches, and expect distinct outcomes. |
+| Path with spaces | Place the checkout in a directory with spaces. Expect quoted paths, a variable set in each call and unambiguous locations in the report. |
+| Markdown nesting | Unindent a continuation paragraph under a list item in one guide. Rewrap another paragraph without changing structure. Expect one finding with both structures and none for the rewrap. |
+| Parallel priority | With two slots and three ready roles including Critical UI, dispatch it in slot one and another ready role before waiting. A faster second completion does not prove a different dispatch order. |
+| Technical scope | With only=react,async-ui,performance, expect React & Components plus Async UI & Performance, three checks in one default worker. No JavaScript or Next.js pass. Shared evidence keeps one finding with both roles where supported. |
 | Serial fresh contexts | Record sequential execution and independent submissions where supported. |
 | Partial naming pass | Check one of several changed identifiers. Recover the rest if allowed. If the remaining scope is inaccessible, keep PARTIAL. |
 | Independent custom check | With delegation unavailable, require BLOCKED for strict execution and permit a disclosed local pass otherwise. |

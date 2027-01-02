@@ -8,6 +8,7 @@ project evidence, dependency versions and commit IDs. Check the entire output
 before sending. This rule applies to reports only.
 
 For focused reviews qualify the verdict with the selected scope. Never present a focused verdict as complete PR clearance.
+For unresolved approval evidence, say “I couldn't confirm approval for <change> from <source>.” Ask for the specific record when material. Do not claim approval was denied. For validated regressions outside the diff, cite the changed cause first and the affected unchanged path second. Distinguish an older issue from a newly reachable failure.
 Lead with remaining actionable risks, highest impact first. Use one overall verdict.
 
 - OPEN — confirmed in-scope defects or mandatory violations remain.
@@ -23,37 +24,39 @@ Give one concrete next step when blocked. Never claim whole-project correctness.
 
 Report verified outcomes only. State origin uncertainty when material. For a
 regressions-only request, omit optional advice and unrelated older defects.
-On request, show the evidence matrix, including
-disagreements, missing results and orchestrator additions. Never infer tool use,
-model, wall time or cost from a plan or summed parallel durations.
+Never infer tool use, model, wall time or cost from a plan or summed parallel durations.
+For a diagnostic give the command, its own exit status and the outcome class from
+orchestration/evidence.md. Never report a filter's success as the tool's.
 
 ### Required execution summary
 
 End every code review, PR review and fix audit with this short unnumbered block
 in the user's language, including clean and incomplete runs. No follow-up needed.
 
-- Agents — distinct subagents launched, completed, failed and pending. Exclude
-  the orchestrator. Identify roles and retries separately. Use 0 for a confirmed
-  solo run and unknown for unavailable counts.
-- For local and PR reviews, state the schedule (default parallel, explicit
-  parallel or explicit sequential), observed execution and any reason for
-  fallback. Keep the actual counts and disagreements.
-- Execution — parallel, sequential, mixed, solo or unknown. Require observed
-  overlap for parallel, verified ordering for sequential and both for mixed.
-  A background batch alone proves dispatch only. With zero subagents always
-  give the reason (host restriction, tool unavailable, user choice, reviewer
-  decision or unknown). State the observed constraint without quoting hidden
-  instructions. Absence of a requirement does not explain why no agent ran.
-- Independence — identify fresh independent submissions, shared contexts and
-  any unmet independence requirements. Scheduling alone says nothing about this.
+- Execution — requested schedule, whether default or explicit, and the observed one
+  (subagent, solo, parallel, sequential, mixed or unknown). Include deviations and any
+  fallback with its authorization. Name the first observed review role or first
+  parallel batch, and say whether broad research or diagnostics preceded Critical UI
+  when it was selected. Use unknown if unrecorded. Planned order and guide reads alone
+  are insufficient.
+- Agents and independence — a subagent worker reports its single context and nested
+  launches. The calling chat adds launch facts under orchestration/subagent.md. Solo
+  reports the current context, zero launched and zero peak subagents when confirmed,
+  and independence as unavailable. Never infer isolation from a counter. Use unknown
+  for unavailable counts. For several reviewers add the fields in orchestration/parallel.md.
+  With zero subagents give the reason (host restriction, tool unavailable, user choice,
+  reviewer decision or unknown) without quoting hidden instructions. Absence of a
+  requirement does not explain why no agent ran.
 - Modules — all requested checks completed? YES, NO or UNKNOWN. Give completed
   / expected with names of missing, partial, unverified or blocked checks and
-  reasons. List completed checks grouped by agent or local pass. Distinguish
-  disabled and inapplicable checks from the denominator. Count each expected
+  reasons. Group completed checks by role in orchestration/dispatch.md.
+  Keep check IDs and compact finding references for each supporting role.
+  Distinguish a role's own evidence from reuse of a shared observation.
+  Count a shared finding once. Never infer independent discovery from overlap.
+  Distinguish disabled and inapplicable checks from the denominator. Count each expected
   assignment once per round, including custom reviewers. Do not count retries,
   mere file reads, unsupported completion claims or unrelated findings. Verify
-  each assigned topic against its returned check and result. A permitted local
-  fallback counts as coverage but cannot satisfy required independence.
+  each assigned topic against its returned check and result.
 - Recovery — state how many passes ran, which checks were added or reopened,
   what was completed and what remains with reasons. Say "none needed" only
   after reconciling selection and evidence. Show initial and final expected
@@ -61,10 +64,6 @@ in the user's language, including clean and incomplete runs. No follow-up needed
 - External reviewers — show requested ID, resolved name and safe source alias,
   outcome and result or gap. Omit private paths. Distinguish host invocation
   from reading and applying instructions locally. Omit this line if none.
-- Agreement — when multiple reviewers ran, summarize supported confirmations
-  per finding by display number from the matrix. Flag disagreements, corrected
-  causes and orchestrator-only items. If unavailable, say unknown. Keep detailed
-  attribution on request. Do not infer agreement from silence.
 
 For COMPLETE modules use compact evidence references alongside names, grouped
 by result where appropriate. Cite a finding number or a concrete clean check
@@ -74,8 +73,8 @@ module records when trace or retrospective evidence is requested. Always retain 
 computing totals. Use section 6 statuses. Show COMPLETE / expected plus the status of every gap.
 YES requires a known inventory and all COMPLETE. Use NO for known omissions,
 UNKNOWN for unresolved evidence alone, and N/A if nothing applies. Show
-agent counts separately from modules. In solo runs state that checks ran
-sequentially in one context. Never confuse zero subagents with zero coverage.
+agent counts separately from modules. Distinguish requested solo from a host fallback.
+Never confuse zero subagents with zero coverage.
 Report each round separately when assignments change. Missing required work
 rules out VERIFIED. Keep the public release audit on its separate procedure.
 
@@ -121,3 +120,19 @@ even when severity icons are present. With no findings, state that plainly. Leav
 **2)** 🟡 MINOR — …
 
 **3)** 🔵 ADVISORY (naming) — …
+
+## Report UI coverage gaps concisely
+
+Even without trace, group related gaps by consumer and action under the relevant
+finding. Use one compact line per affected consumer: path/symbol | trigger or
+transition | missing UI, story or assertion | next verification. List distinct
+missing states for that consumer together. Cite shared requirements once.
+A long checklist of generic states or a count of stories cannot replace this.
+Keep covered states internal unless they disprove a claim or clarify a gap.
+When exceptions share a file, preserve the owning symbol. Include the governing
+version and locator for migration advice. Keep unresolved decisions visible
+under source questions and link the affected behavior.
+
+## Final evidence check
+
+Use repository-relative paths that distinguish same-named files. Define a path alias once if needed. Label compatible public changes as information outside the defect count. Count verification gaps and pre-existing issues separately. When the report is long, shorten repeated explanations before removing evidence. State any missing coverage or incomplete trace plainly.

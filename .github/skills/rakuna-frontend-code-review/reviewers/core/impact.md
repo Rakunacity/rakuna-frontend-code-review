@@ -1,5 +1,11 @@
-# Blast radius
+# Impact beyond the diff
 
-Follow imports, shared state, events and changed contracts through direct and indirect consumers. Identify observable regressions.
+Compare the selected base and candidate, including unchanged code reached by changed behavior. Work within granted sources. Follow a concrete trigger and a nearby valid case. Use the shared inventory and reuse evidence across specialties.
 
-Trace a concrete trigger and a nearby valid case. Return evidence under section 6, or record the scope checked and any gaps.
+- **IMP-01 — Map the boundary.** For each changed public or shared behavior, identify its old and new inputs, outputs, defaults, side effects, errors, timing and cleanup. Include removed exports, renamed keys, selectors, styles, events and configuration. Search both old and new names at both revisions. Link each changed hunk to affected entry points.
+- **IMP-02 — Trace both directions.** Walk upstream through imports, barrels, call sites, props, routes, registries, dynamic strings, tests and external consumers. Walk downstream through unchanged helpers, base classes, stores, caches, rendered DOM, telemetry and server contracts. Check re-entry, refresh, cancellation and teardown. Follow indirect edges until observable behavior or a verified boundary. Record inaccessible packages or untraceable dynamic edges. No arbitrary one-hop cutoff.
+- **IMP-03 — Verify outside changes.** Compare dependency manifests, resolved versions, generated clients, schemas, flags, shared tokens and supplied upstream changes when relevant. Verify the actual installed export or version-matched declaration. A first use, missing local reference or unavailable external repository alone proves no defect. Do not fetch extra code, infer backend behavior or switch revisions without authority.
+- **IMP-04 — Attribute the regression.** Replay the same legal input on both paths. Distinguish a newly exposed older defect from one already reachable with the same impact. For example, replacing an anchor with a button can break an unchanged page object. Verify the selector is exercised. A repo-wide search hit alone is insufficient. For a missing baseline, label the causal claim uncertain.
+- **IMP-05 — Report by cause.** Cite changed path and line → affected unchanged path and symbol → observed or inferred before/after outcome, trigger, control case and smallest verification. Group repeated locales or call sites under one fix while retaining affected locations. Refer specialized issues to their owners for deduplication. Keep unrelated debt out of regression counts. Record boundaries searched and unresolved links even on a clean pass.
+
+Return evidence under section 6. Never edit an unchanged consumer merely because this pass inspected it.

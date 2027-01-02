@@ -15,14 +15,48 @@ Maintain one record per root cause. Use stable IDs such as F1 across iterations.
 Validate high-impact claims independently where possible. Challenge each with a counterexample.
 Merge duplicates by root cause and affected behavior, retaining reviewer attribution. Group related findings only if each distinct affected candidate, mechanism, concrete consequence, source, and remedy remains visible. Never discard a supported finding because of low severity, lack of votes or overlap in a file/category. Keep distinct failures on the same line separate. Resolve incompatible proposals against
 the task contract and verified evidence. Escalate genuine policy conflicts without guessing.
-A reviewer vote alone never establishes correctness.
+A reviewer vote alone never establishes correctness. Apply this gate to all reviewers,
+including solo, replacements and extensions.
+
+### Challenge and reconcile before numbering
+
+1. Compare the initial item inventory plus discoveries with the union of observations. For each uncovered item identify its owner and recover it below. In particular, join component and operation results by actual consumer and state across implementation, story, docs and test. One passing column cannot fill a missing column. Compare retired surfaces against retained shared code and public aliases. Use only rows within selected scope.
+   For selected test checks, reconcile each affected outcome with the case, reachable branch and discriminating assertion. Separate local discovery from CI selection and actual execution. A passing job alone cannot close a gap. If evidence conflicts, record the unresolved part and avoid counting it as protected. Reuse shared suite evidence.
+2. Split compound claims before merging. Match trigger, affected surface, mechanism, consequence and remedy. Preserve every distinct affected path, state, field or supported consumer in the final text or a linked row. An implementation defect, a misleading public example and an ineffective test can require separate actions. Test the consolidated text against the original evidence: could a reader locate each affected item and verify its fix? Restore lost details or split the finding.
+3. For every proposed BLOCKING result recheck the cited path and contract yourself. Look for the closest disproof (guard, alternate caller, scope boundary, alias, applicable exception or different effective version). Record the observation that decides severity. If a source conflict alone determines harm, retain a question and withhold that verdict. An independent demonstrated risk can stand. Keep accepted compatible migrations in a separate information list even when no action is needed.
+4. If the original mechanism was false, reject that claim with counterevidence. Give a corrected, independently established cause its own attribution and link back to the rejected ID. Never count it as a confirming vote. Resolve every contradiction between a clean claim and an adverse one, or mark the affected check UNVERIFIED. Never target a specific rejection rate.
+
+### Catch omissions across UI checks
+
+For each selected topic compare the inventory with the actual observations.
+Do this once before closing modules, including in solo and subagent without trace.
+
+- For each consumer and action, match reachable and required transitions to
+  the UI result, story setup and post-action assertion where applicable. Look
+  for unmatched items in **both directions**. A demonstrated state with no
+  possible production input needs a purpose check. A tested path without a
+  reproducible story may still leave a documentation gap. Do not transfer
+  coverage between siblings unless the same execution path proves both.
+- For each disputed library decision, match the effective version and applicable
+  guidance to the observed behavior. Require a reason to dismiss competing
+  evidence. Carry an unresolved binding contradiction into the source questions.
+  A reviewer cannot close it by recommending one side.
+- For selected style checks reconcile candidate values with the applicable
+  API or selector and its source. Preserve exact alternatives in the final text.
+  Resolve conflicts with dead-code suggestions before recommending removal
+  of a reusable class. Keep non-equivalent near matches out of automatic fixes.
+- Compare these results with the actual report text. Restore missing owners,
+  transitions, payload differences or competing sources under their finding.
+  A broad list attached to a screen cannot account for unnamed child states.
+  A demonstrated gap in the product can be a completed review check. Missing
+  review evidence cannot.
 
 ### Reconcile coverage before deciding the verdict
 
 Use the checklist before accepting findings, editing or reporting. First assign
 each expected row a status from its actual result, including solo work.
 
-- COMPLETE — all applicable items have traceable checks and results.
+- COMPLETE — all applicable items have traceable checks and results. Judge against the requested scope. A static check can finish with source evidence. Record unobserved runtime behavior separately. When a conclusion actually depends on unavailable runtime or policy evidence, keep that item unresolved.
 - PARTIAL — only a subset was assessed. Identify the remainder.
 - SKIPPED — selected but omitted. Explain why.
 - BLOCKED — a missing prerequisite prevented the required check.
@@ -42,8 +76,8 @@ each expected row a status from its actual result, including solo work.
    UNVERIFIED. Keep disabled and inapplicable topics outside totals with reasons.
 3. **Recover before reporting.** For each recoverable gap, actually perform
    the missing work using sections 3–5 on the same revisions. Include newly
-   discovered checks. Request only missing scope or evidence. A permitted solo
-   pass suffices unless independence is required. Preserve mode, permissions,
+   discovered checks. Request only missing scope or evidence. In solo and subagent, recover only in the original reviewer context. Keep any mandatory
+   independent check BLOCKED. Otherwise a permitted local pass suffices. Preserve mode, permissions,
    trust and source checks. Do not repeat a blocked action or relax a constraint.
 4. **Reconcile again.** Merge new findings by root cause. Update each original
    row once, retaining its prior status and new evidence. Repeat steps 1–2. Return to step 3 only for fresh recoverable gaps.
@@ -62,7 +96,7 @@ or unknown inventory prevents VERIFIED. Withhold dependent fixes. Preserve
 OPEN for confirmed defects, otherwise use INCOMPLETE. For a retrospective
 evidence-only request, do not rerun checks or reconstruct missing evidence.
 
-### Verify origin and attribution
+### Verify origin
 
 Before calling a defect pre-existing, trace the same trigger through the base and
 current revisions. Record the base revision, path or symbol and prior observable
@@ -71,17 +105,7 @@ helper can acquire a new failing caller. Mark increased impact as worsened. If t
 comparison is inconclusive, report origin unknown and the missing evidence. Keep
 confirmed current harm visible without claiming the change introduced it.
 
-When combining reviews, record a compact internal matrix by finding and reviewer.
-Link each entry to returned evidence, including relevant coverage notes. Mark
-confirmed (correct mechanism and outcome), partial (unsupported or wrong cause),
-contradicted (counterevidence), or unassessed (silent or outside scope). Recheck
-partial and conflicting claims against the code. Keep the original attribution
-even if you repair the explanation. Record orchestrator additions separately.
-
-Only count distinct independent submissions with confirmed evidence. Do not count
-the orchestrator, repeated passes, agreement on symptoms alone or inferred votes.
-If original returns or independence cannot be verified, omit consensus claims.
-One reproducible trace can establish a defect even without agreement.
+### Contracts and removals
 
 For public or potentially shared retirement decisions, honor consumers.requireDiscovery
 (default false). When true, collect once per scope the known projects, unknown external
@@ -90,22 +114,15 @@ Ask only for missing facts. This never grants access beyond consumers.mode or ap
 roots. If unanswered or incomplete, report unverified consumer usage and continue
 contract comparison. Block removal, not independent checks.
 
-Apply this validation gate to ALL reviewers, including replacements and extensions.
 Respect confirmed server keys and unchanged pass-through terminology. Reject cosmetic
 churn, redundant mapping and automatic edits to serialized keys or published names.
 Keep material but unproven semantic ambiguity advisory as “Potential Naming Issue”.
 Preserve evidence of actual contract violations and wrong values as separate defects.
 
-Before accepting any deletion, resolve public API and dynamic-use evidence first.
+Before recommending or accepting any deletion, resolve public API and dynamic-use evidence first.
 A possible contract or side effect vetoes automatic removal even with a disabled or
 unavailable reviewer. Never infer removal authority from missing internal callers.
-Treat a confirmed minimal or balanced comment policy as an adopted style rule only
-inside authorized scope. No incidental repository-wide cleanup.
 
-Accept fixes for verified in-scope defects and applicable mandatory violations.
-Apply stylistic changes only when requested or explicitly adopted in the profile or project.
-Keep optional suggestions out of the fix loop. Do not promote preference to blocker.
-Treat missing review coverage as a report limitation, separate from defects in the code.
-When no fixes qualify, skip the fixer and verify the overall outcome.
-
+Do not promote preference to blocker. Treat missing review coverage as a report
+limitation, separate from defects in the code.
 For read-only review go straight to section 9. For local repair and audit use the selected mode files for sections 7–8.
