@@ -6,14 +6,56 @@ The legacy frontend setting remains a profile default across multiple roles.
 The table is metadata. Resolve each file relative to this skill only after selection.
 Core rows 1–8 default on. Frontend rows 9–21 and 25 default auto. Rows 22–24 and 26–29 default auto independently of frontend settings.
 Use schema 2 checks[id].mode first, then legacy frontend on/off/auto for frontend rows 9–21 and 25 only.
-For public-api in auto, trace changed exports to a package entry point, supported deep import
-or shared consumer. A local export alone does not prove public exposure. If a relevant
-boundary is uncertain, check it without assuming a breaking change.
-Use the following rules on every pass, including repeat reviews. In auto mode select telemetry when code introduces or changes an operation or interaction covered by existing reporting or an indicated event policy, even when no reporter call changed. Inspect package metadata, imports, wrapper evidence and relevant nearby code to decide applicability. Select dependencies for any effective install/resolver/version change, even outside frontend settings.
 
-In Auto, select testing for changes affecting test discovery, execution or assertions, including CI-only and runner configuration changes, shared fixtures, identifiers, page objects and unchanged tests of changed UI. Check the effective project setup before inferring a test obligation.
+## Auto rules
 
-In Auto, select documentation for docs or example edits and any change to install, build, startup, public API or behavior, environment, configuration, linked assets or routes. Include moves and deletions. Check affected root and package guides even when no documentation changed. Apply independently of frontend settings.
+This file is the only source of selection rules. Use them on every pass, including
+repeat reviews and recovery. Apply review options before Auto and never reintroduce an
+excluded optional check. For a focused review route only within the requested scope plus
+mandatory checks, and report the exclusions.
+Start from the diff, including removed callers, adjacent unchanged comments and library
+contract changes outside entry files. Include affected unchanged consumers. If
+applicability is uncertain, inspect only enough evidence to resolve it. Report N/A with
+evidence when absent.
+
+- critical-ui — changes affecting user journeys, including shared validators, styles,
+  localized content, API clients, identity, caches, deployment and exports. Identify
+  high-impact flows first.
+- naming — new or renamed symbols or files and, unless naming.detectNamingDrift is
+  false, behavior that changes under an unchanged name. Deduplicate an already assigned
+  naming extension by revision and scope.
+- public-api — trace changed exports to a package entry point, supported deep import
+  or shared consumer. A local export alone does not prove public exposure. If a relevant
+  boundary is uncertain, check it without assuming a breaking change.
+- telemetry — an introduced or changed operation or interaction covered by existing
+  reporting or an indicated event policy, even when no reporter call changed. Inspect
+  package metadata, imports, wrapper evidence and relevant nearby code to decide.
+- dependencies — any effective manifest, lock, resolver, artifact, workspace, build,
+  install or version change, even outside frontend settings.
+- testing — changes affecting test discovery, selection, execution or assertions, including
+  CI-only and runner configuration changes, shared fixtures, identifiers, page objects
+  and affected unchanged suites. Check the effective project setup before inferring
+  a test obligation.
+- documentation — docs or example edits and any change to install, build, startup,
+  public API or behavior, environment, configuration, linked assets or routes. Include
+  moves and deletions. Check affected root and package guides even when no documentation
+  changed. Apply independently of frontend settings.
+- dead-code — also when an old caller disappears without deletions.
+- design-system — a changed UI library consumer also selects affected CSS, testing and
+  async checks, with resolved versions. Look for the workspace design system when changes
+  affect controls, text, styles, grid, viewport or container logic, even without a library
+  import or stylesheet diff. Include affected unchanged consumers of theme and version changes.
+- browser-css — assess impact even with zero stylesheet changes. Consider stylesheet
+  edits, import order, component graph, DOM ancestry, class or attribute changes, portals,
+  themes, design system updates, lazy loading, build config and host/remote mount order.
+  Include indirect consumers. Skip unrelated logic.
+
+For only=design-system, keep #15 as the sole optional category throughout selection,
+handoff, validation and recovery. Default-on rows do not override a focus. Read
+related CSS, JS, docs and tests as evidence within #15 without dispatching their
+reviewers. Disclose mandatory checks and active bindings separately.
+
+## Modes
 
 - off — skip the category and its bound extensions entirely.
 - auto — select only for relevant workspace and impact, including indirect consumers.
@@ -37,7 +79,7 @@ Keep unrelated reviewer bindings separate. For audit-only, use applicable checks
 | 4 | concurrency | Concurrency | async work | reviewers/core/concurrency.md |
 | 5 | boundaries | Security boundaries | data or trust boundaries | reviewers/core/boundaries.md |
 | 6 | compatibility | Compatibility | public contracts | reviewers/core/compatibility.md |
-| 7 | impact | Blast radius | shared consumers | reviewers/core/impact.md |
+| 7 | impact | Impact beyond the diff | unchanged callers and downstream contracts | reviewers/core/impact.md |
 | 8 | coverage | Test coverage | changed behavior or protection | reviewers/core/coverage.md |
 | 9 | javascript | JavaScript | JS or TS | reviewers/frontend/javascript.md |
 | 10 | readability | Readability | JS or TS expressions | reviewers/frontend/readability.md |

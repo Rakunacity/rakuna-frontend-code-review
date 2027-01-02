@@ -15,7 +15,8 @@ Maintain one record per root cause. Use stable IDs such as F1 across iterations.
 Validate high-impact claims independently where possible. Challenge each with a counterexample.
 Merge duplicates by root cause and affected behavior, retaining reviewer attribution. Group related findings only if each distinct affected candidate, mechanism, concrete consequence, source, and remedy remains visible. Never discard a supported finding because of low severity, lack of votes or overlap in a file/category. Keep distinct failures on the same line separate. Resolve incompatible proposals against
 the task contract and verified evidence. Escalate genuine policy conflicts without guessing.
-A reviewer vote alone never establishes correctness.
+A reviewer vote alone never establishes correctness. Apply this gate to all reviewers,
+including solo, replacements and extensions.
 
 ### Challenge and reconcile before numbering
 
@@ -47,9 +48,8 @@ Do this once before closing modules, including in solo and subagent without trac
 - Compare these results with the actual report text. Restore missing owners,
   transitions, payload differences or competing sources under their finding.
   A broad list attached to a screen cannot account for unnamed child states.
-  Recover missing checks using the existing limits below. Mark unexamined scope
-  PARTIAL or UNVERIFIED. A demonstrated gap in the product can be a completed
-  review check. Missing review evidence cannot.
+  A demonstrated gap in the product can be a completed review check. Missing
+  review evidence cannot.
 
 ### Reconcile coverage before deciding the verdict
 
@@ -77,8 +77,7 @@ each expected row a status from its actual result, including solo work.
 3. **Recover before reporting.** For each recoverable gap, actually perform
    the missing work using sections 3–5 on the same revisions. Include newly
    discovered checks. Request only missing scope or evidence. In solo and subagent, recover only in the original reviewer context. Keep any mandatory
-   independent check BLOCKED. Otherwise a permitted local pass suffices unless
-   independence is required. Preserve mode, permissions,
+   independent check BLOCKED. Otherwise a permitted local pass suffices. Preserve mode, permissions,
    trust and source checks. Do not repeat a blocked action or relax a constraint.
 4. **Reconcile again.** Merge new findings by root cause. Update each original
    row once, retaining its prior status and new evidence. Repeat steps 1–2. Return to step 3 only for fresh recoverable gaps.
@@ -97,7 +96,7 @@ or unknown inventory prevents VERIFIED. Withhold dependent fixes. Preserve
 OPEN for confirmed defects, otherwise use INCOMPLETE. For a retrospective
 evidence-only request, do not rerun checks or reconstruct missing evidence.
 
-### Verify origin and attribution
+### Verify origin
 
 Before calling a defect pre-existing, trace the same trigger through the base and
 current revisions. Record the base revision, path or symbol and prior observable
@@ -106,17 +105,7 @@ helper can acquire a new failing caller. Mark increased impact as worsened. If t
 comparison is inconclusive, report origin unknown and the missing evidence. Keep
 confirmed current harm visible without claiming the change introduced it.
 
-When combining reviews, record a compact internal matrix by finding and reviewer.
-Link each entry to returned evidence, including relevant coverage notes. Mark
-confirmed (correct mechanism and outcome), partial (unsupported or wrong cause),
-contradicted (counterevidence), or unassessed (silent or outside scope). Recheck
-partial and conflicting claims against the code. Keep the original attribution
-even if you repair the explanation. Record orchestrator additions separately.
-
-Only count distinct independent submissions with confirmed evidence. Do not count
-the orchestrator, repeated passes, agreement on symptoms alone or inferred votes.
-If original returns or independence cannot be verified, omit consensus claims.
-One reproducible trace can establish a defect even without agreement.
+### Contracts and removals
 
 For public or potentially shared retirement decisions, honor consumers.requireDiscovery
 (default false). When true, collect once per scope the known projects, unknown external
@@ -125,22 +114,15 @@ Ask only for missing facts. This never grants access beyond consumers.mode or ap
 roots. If unanswered or incomplete, report unverified consumer usage and continue
 contract comparison. Block removal, not independent checks.
 
-Apply this validation gate to ALL reviewers, including replacements and extensions.
 Respect confirmed server keys and unchanged pass-through terminology. Reject cosmetic
 churn, redundant mapping and automatic edits to serialized keys or published names.
 Keep material but unproven semantic ambiguity advisory as “Potential Naming Issue”.
 Preserve evidence of actual contract violations and wrong values as separate defects.
 
-Before accepting any deletion, resolve public API and dynamic-use evidence first.
+Before recommending or accepting any deletion, resolve public API and dynamic-use evidence first.
 A possible contract or side effect vetoes automatic removal even with a disabled or
 unavailable reviewer. Never infer removal authority from missing internal callers.
-Treat a confirmed minimal or balanced comment policy as an adopted style rule only
-inside authorized scope. No incidental repository-wide cleanup.
 
-Accept fixes for verified in-scope defects and applicable mandatory violations.
-Apply stylistic changes only when requested or explicitly adopted in the profile or project.
-Keep optional suggestions out of the fix loop. Do not promote preference to blocker.
-Treat missing review coverage as a report limitation, separate from defects in the code.
-When no fixes qualify, skip the fixer and verify the overall outcome.
-
+Do not promote preference to blocker. Treat missing review coverage as a report
+limitation, separate from defects in the code.
 For read-only review go straight to section 9. For local repair and audit use the selected mode files for sections 7–8.

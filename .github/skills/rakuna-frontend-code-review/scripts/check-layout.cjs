@@ -101,6 +101,7 @@ for (const key of visited) {
   }
 }
 for (const [prefix,key,min] of [
+  ['IMP','reviewers/core/impact.md',5],
   ['REQ','reviewers/core/requirements.md',6],
   ['SRC','knowledge/sources.md',6],
   ['ERR','reviewers/core/errors.md',4],
@@ -116,7 +117,7 @@ for (const [prefix,key,min] of [
   ['NAME','reviewers/naming/index.md',4],
   ['API','reviewers/public-api/index.md',4],
   ['COMMENT','reviewers/comments/index.md',2],
-  ['DOC','reviewers/documentation/index.md',6],
+  ['DOC','reviewers/documentation/index.md',7],
   ['DEP','reviewers/dependencies/index.md',7],
 ]) {
   for (let i = 1; i <= min; ++i) {
@@ -132,7 +133,7 @@ const design = 'reviewers/frontend/design-system.md'
 assert.equal(rows[14][1], 'design-system')
 assert.equal(rows[14][4], design)
 assert(read('configuration/options.md').includes('only=design-system'))
-assert(read('orchestration/dispatch.md').includes('only=design-system'))
+assert(read('configuration/catalog.md').includes('only=design-system'))
 for (const [lo,hi,path] of [
   [8,10,'reviewers/style-reuse.md'],
   [11,11,design],
@@ -158,7 +159,18 @@ for (const name of ['subagent','solo','parallel','sequential','trace']) {
   assert(options.includes('| `'+name+'` |'),'Missing option: '+name)
 }
 assert(read('SKILL.md').includes('default to subagent'))
-assert(options.includes('defaults to subagent'))
+// Each shared rule has one owner. Duplicates drift apart and cost context on every call.
+for (const [owner, phrase] of [
+  ['SKILL.md', 'default to subagent'],
+  ['configuration/catalog.md', '## Auto rules'],
+  ['orchestration/dispatch.md', '### Order of work'],
+  ['orchestration/evidence.md', '## Read by symbol and range'],
+  ['orchestration/validation.md', '### Reconcile coverage before deciding the verdict']
+]) {
+  const found = [...visited].filter(key => !key.startsWith('evaluation/') && read(key).includes(phrase))
+  assert.deepEqual(found, [owner], 'Expected one owner for: '+phrase)
+}
+for (const name of ['worker','evidence','parallel']) assert(visited.has('orchestration/'+name+'.md'))
 assert(visited.has('orchestration/subagent.md'))
 assert(!/^context:\s*fork/m.test(read('SKILL.md')), 'Automatic forking would add a worker to solo')
 assert(read('orchestration/trace.md').includes('Disposition matrix'))

@@ -2,6 +2,13 @@
 
 Use only for explicitly authorized local edits. Apply sections 1–6 first.
 
+Accept fixes for verified in-scope defects and applicable mandatory violations.
+Apply stylistic changes only when requested or explicitly adopted in the profile or project.
+Treat a confirmed minimal or balanced comment policy as an adopted style rule only
+inside authorized scope. No incidental repository-wide cleanup.
+Keep optional suggestions out of the fix loop. When no fixes qualify, skip the fixer
+and verify the overall outcome.
+
 ## 7. Make a bounded repair
 
 Select one writer. Supply accepted IDs, evidence, allowed paths, invariants and verification plan.

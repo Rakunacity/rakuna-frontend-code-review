@@ -100,7 +100,7 @@ workspace globs), and enabled (boolean). Example:
 When custom is omitted, retain all existing standalone reviewers. When present, preview
 additions, changes, disables and removals. Confirm before applying. Require valid IDs,
 paths and globs. Reject duplicates and collisions with bound IDs. Protect mandatory
-checks and preserve existing trust settings. Resolve new entries under section 3 in knowledge/sources.md.
+checks and preserve existing trust settings. Resolve new entries under knowledge/extensions.md.
 Reserve the 29 catalog IDs for built-ins. Use a distinct ID such as team-naming
 for a custom naming reviewer. On a legacy collision, offer an explicit rename
 with updated references. Never silently change an existing binding.
@@ -114,7 +114,7 @@ A strict binding needing its own reviewer remains blocked in both single-context
 Disable only when explicitly unchecked. A missing enabled field in a legacy profile means
 enabled. Never interpret file patterns as shell commands. Include Java or other backend
 reviewers independently of frontend settings. In chat support adding by name and glob.
-For replace or extend, resolve exact approved path and revision under section 3 in knowledge/sources.md.
+For replace or extend, resolve exact approved path and revision under knowledge/extensions.md.
 Bind a unique reviewer ID with category and role. Remove obsolete category bindings
 when switching back or changing a replacement. Keep shared standalone entries intact.
 Offer a source for missing corporate knowledge. Never scan unrelated installed skills.

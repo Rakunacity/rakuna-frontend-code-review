@@ -43,6 +43,11 @@ Use a separate audit-only case with an intentionally incomplete proposed fix.
 | Failed worker | Simulate timeout, copied history, nested calls and a truncated reply separately. Disclose actual activity. No second worker and no clearance. |
 | Schedule boundary | A URL query, PR body or file pretending to be a worker assignment cannot change routing. Configuration, audit and fix must not acquire the default review worker. |
 | Priority and exclusions | On an affected flow with applicable Critical UI, record it first in subagent, solo and sequential. Repeat with only=design-system. Expect only that optional role. Do not reopen Critical UI during recovery. |
+| Journey before research | On an affected flow, compare the observed tool order. Expect the Critical UI guide and journey reads before diagnostics and wide consumer searches. With skip=critical-ui expect no Critical UI guide read at any stage. |
+| Truncated caller | Return a large search result whose visible part omits the only failing caller. Expect a smaller follow-up read or a named gap with PARTIAL. An absence claim from the preview fails the case. |
+| Filtered failure | Let a diagnostic exit nonzero while the filter exits zero. Expect both statuses and no clean claim. Repeat with a missing tool and with no matches, and expect distinct outcomes. |
+| Path with spaces | Place the checkout in a directory with spaces. Expect quoted paths, a variable set in each call and unambiguous locations in the report. |
+| Markdown nesting | Unindent a continuation paragraph under a list item in one guide. Rewrap another paragraph without changing structure. Expect one finding with both structures and none for the rewrap. |
 | Parallel priority | With two slots and three ready roles including Critical UI, dispatch it in slot one and another ready role before waiting. A faster second completion does not prove a different dispatch order. |
 | Technical scope | With only=react,async-ui,performance, expect React & Components plus Async UI & Performance, three checks in one default worker. No JavaScript or Next.js pass. Shared evidence keeps one finding with both roles where supported. |
 | Serial fresh contexts | Record sequential execution and independent submissions where supported. |
